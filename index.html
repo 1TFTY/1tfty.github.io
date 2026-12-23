@@ -39,9 +39,9 @@ html:not(.open) header.clear{background:#0004}
 header>a{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;text-decoration:none;min-height:44px}
 header img{width:52px}
 .soc{display:flex;margin-left:auto;margin-right:10px}.soc a{width:44px;height:44px;display:grid;place-items:center}.soc svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2}.soc a:hover{opacity:.7}
-/* 바로가기: PC는 윗줄 안에, 휴대폰은 바로 아랫줄에 */
+/* 윗줄 바로가기 */
 .quick{display:flex;gap:4px;margin-left:auto}.quick a{display:flex;align-items:center;min-height:44px;padding:0 14px;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap}.quick a:hover{opacity:.7}.quick+.soc{margin-left:14px}
-@media(max-width:859px){html{--top:108px}header{height:var(--top);flex-wrap:wrap;align-content:flex-start;padding-top:0}header>a,.soc,#mb{height:64px;align-items:center}.quick{order:1;flex:0 0 100%;margin:0;gap:0;justify-content:space-between;border-top:1px solid #ffffff24}.quick a{padding:0 2px;height:43px;min-height:43px;font-size:15px}.quick+.soc{margin-left:auto}}
+@media(max-width:480px){.quick a{padding:0 6px;font-size:15px}.quick+.soc{margin:0 6px 0 0}.soc a{width:40px}header>#mb{font-size:0;gap:0;width:40px;justify-content:center}}@media(max-width:374px){header>a{font-size:0;gap:0}}
 #mb{display:flex;align-items:center;gap:12px;height:48px;font-weight:600;font-size:15px;padding:0}
 #mb i{position:relative;width:26px;height:10px}
 #mb i::before,#mb i::after{content:"";position:absolute;left:0;width:100%;height:2.5px;border-radius:2px;background:#fff;transition:transform .25s,top .25s}
@@ -171,8 +171,8 @@ footer small{color:#a5a5a5;font-size:14px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="igg" cx=".28" cy="1.05" r="1.15"><stop offset="0" stop-color="#fd5"/><stop offset=".25" stop-color="#ff7a3d"/><stop offset=".5" stop-color="#e4337a"/><stop offset=".78" stop-color="#b03ac0"/><stop offset="1" stop-color="#5b51d8"/></radialGradient></defs><symbol id="ig" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="url(#igg)"/><rect x="4.7" y="4.7" width="14.6" height="14.6" rx="4.4" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="16.3" cy="7.7" r="1.05" fill="#fff"/></symbol></svg>
 <header class="clear"><a href="#top"><img src="img/logo-white.png" alt="">1TFTY</a>
-<nav class="quick" aria-label="빠른 메뉴"><a href="#join">새가족 등록</a><a href="#sunday">예배 안내</a><a href="#sermon">예배 영상</a><a href="#way">오시는 길</a></nav>
-<div class="soc"><a href="https://www.instagram.com/1tfty" aria-label="인스타그램" title="인스타그램"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff" stroke="none"/></svg></a><a href="https://youtube.com/@1tfty" aria-label="유튜브" title="유튜브"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5"/><path d="M10 9v6l5.2-3z" fill="#fff" stroke="none"/></svg></a></div><button id="mb" aria-expanded="false" aria-controls="menu">메뉴 <i></i></button></header>
+<nav class="quick" aria-label="빠른 메뉴"><a href="#join">새가족 안내</a></nav>
+<div class="soc"><a href="https://www.instagram.com/1tfty" aria-label="인스타그램" title="인스타그램"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff" stroke="none"/></svg></a><a href="https://youtube.com/@1tfty" aria-label="유튜브" title="유튜브"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5"/><path d="M10 9v6l5.2-3z" fill="#fff" stroke="none"/></svg></a></div><button id="mb" aria-label="메뉴" aria-expanded="false" aria-controls="menu">메뉴 <i></i></button></header>
 <div id="shade"></div>
 <nav id="menu" aria-label="전체 메뉴">
 <details><summary>함대 소개</summary><a href="#about">1청년함대는</a><a href="#closer">2027 표어</a><a href="#values">다섯 가지 핵심 가치</a><a href="#people">섬기는 사람들</a><a href="#church">온세계교회</a></details>
