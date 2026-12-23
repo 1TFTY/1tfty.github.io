@@ -45,6 +45,6 @@ if(!hidden()&&!location.hash)(async()=>{
   const l=[...FIXED,...((await get('popups').catch(()=>({}))).items||[])].filter(p=>(!p.start||p.start<=today)&&(!p.end||today<=p.end));
   await Promise.all(l.map(async p=>{if(p.img){const d=(await get('popup_'+p.id).catch(()=>({}))).data;if(/^data:image\//.test(d||''))p.image=d}}));
   const show=l.filter(p=>p.title||p.image);
-  if(show.length&&!document.documentElement.classList.contains('open'))open(show);
+  if(show.length&&!location.hash&&!document.documentElement.classList.contains('open'))open(show);
 })().catch(()=>{});
 }
