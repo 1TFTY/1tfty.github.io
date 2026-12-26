@@ -144,7 +144,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .fold{margin-top:32px}.fold>.btn{width:fit-content}.mid+.fold>.btn{margin-inline:auto;display:flex}.fold>.btn::after,.acc summary::after{content:"";width:8px;height:8px;margin:-4px 0 0 2px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s;flex:none}
 .fold[open]>.btn::after,.acc [open]>summary::after{transform:rotate(225deg);margin-top:4px}
 .fold:not([open])>.btn span+span,.fold[open]>.btn span:first-child{display:none}.fold .steps{margin-top:32px}
-.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}.chips li{display:grid;align-content:center;justify-items:center;text-align:center;min-height:68px;padding:8px 6px;border:1px solid #5a5a5a;border-radius:12px;font-weight:600;font-size:15px;line-height:1.45}@media(min-width:700px){.chips.four{grid-template-columns:repeat(4,minmax(0,1fr))}}.chips small{font-weight:400;font-size:14px;color:var(--gold)}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}.chips li{display:grid;align-content:center;justify-items:center;text-align:center;min-height:68px;padding:8px 6px;border:1px solid #5a5a5a;border-radius:12px;font-weight:600;font-size:15px;line-height:1.45}@media(min-width:700px){.chips.four{grid-template-columns:repeat(4,minmax(0,1fr))}}.ld{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px}.ld small{font-size:15px;font-weight:600;color:var(--gold)}.chips small{font-weight:400;font-size:14px;color:var(--gold)}
 .fold+.btns{margin-top:12px}
 .map{margin-top:28px;aspect-ratio:4/3;max-height:440px;width:100%;border-radius:12px;overflow:hidden;background:#333}.map iframe{display:block;width:100%;height:100%;border:0}.map+.btns{margin-top:16px}.btns+.fold{margin-top:12px}
 .acc{margin-top:28px;border-top:1px solid var(--line)}.acc details{border-bottom:1px solid var(--line)}.acc summary{display:flex;align-items:center;justify-content:space-between;min-height:72px;padding-right:8px}.acc h3{font-size:clamp(18px,2vw,22px)}.acc summary:hover{opacity:.8}
@@ -281,8 +281,8 @@ footer small{color:var(--mute);font-size:14px}
 <ul class="chips four"><li>회장<small>변서준</small></li><li>총무<small>김진일 · 임현희</small></li><li>회계<small>이선정</small></li><li>서기<small>민선영 · 이하은</small></li></ul>
 </div></details>
 <details id="teams"><summary><h3>사역팀</h3></summary><div class="body two">
-<div><h3>예배와 콘텐츠를 섬기는 팀</h3><ul class="chips"><li>찬양팀<small>하수민</small></li><li>워십</li><li>실황(자막·조명)<small>정지엘</small></li><li>SNS 관리<small>이선정</small></li><li>콘텐츠 기획·제작<small>양하은</small></li><li>디자인·굿즈<small>정소엘</small></li></ul></div>
-<div><h3>사람을 돌보고 세우는 팀</h3><ul class="chips"><li>목자단<small>박주아</small></li><li>새가족<small>박주아</small></li><li>웰컴팀</li><li>새내기·군지체<small>박주아</small></li><li>동아리<small>변서준</small></li></ul></div>
+<div><h3 class="ld">예배와 콘텐츠를 섬기는 팀<small>총괄 지수현</small></h3><ul class="chips"><li>찬양팀<small>하수민</small></li><li>워십</li><li>실황(자막·조명)<small>정지엘</small></li><li>SNS 관리<small>이선정</small></li><li>콘텐츠 기획·제작<small>양하은</small></li><li>디자인·굿즈<small>정소엘</small></li></ul></div>
+<div><h3 class="ld">사람을 돌보고 세우는 팀<small>총괄 박주아</small></h3><ul class="chips"><li>목자단<small>박주아</small></li><li>새가족<small>박주아</small></li><li>웰컴팀</li><li>새내기·군지체<small>박주아</small></li><li>동아리<small>변서준</small></li></ul></div>
 </div></details>
 <details id="church"><summary><h3>온세계교회</h3></summary><div class="body">
 <div class="two"><div><p class="lead">1청년함대는 온세계교회에 속한 청년 공동체입니다. 온세계교회는 대한예수교장로회 합동 측에 소속된 교회입니다.</p>
