@@ -70,6 +70,11 @@ footer a{color:inherit}
   <button class="btn acc" id="draw">말씀 뽑기</button>
 </section>
 
+<section class="view" id="v-wait" hidden>
+  <h1>2027,<br>나에게 주시는<br><em>말씀</em> 한 구절</h1>
+  <p class="lead">말씀뽑기는 <b style="color:var(--ink)">12월 31일</b>에 열려요.<br>조금만 기다려 주세요!</p>
+</section>
+
 <section class="view" id="v-shuffle" hidden>
   <div class="deck go"><i></i><i></i><i></i></div>
   <p class="hint" style="margin-top:28px">말씀을 고르고 있어요…</p>
@@ -175,7 +180,7 @@ const V=[
 ['요한계시록 3:20','볼지어다 내가 문 밖에 서서 두드리노니 누구든지 내 음성을 듣고 문을 열면 내가 그에게로 들어가 그와 더불어 먹고 그는 나와 더불어 먹으리라']
 ];
 const $=id=>document.getElementById(id), K='1tfty-word-2027';
-const show=v=>['start','shuffle','result'].forEach(n=>$('v-'+n).hidden=n!==v);
+const show=v=>['wait','start','shuffle','result'].forEach(n=>$('v-'+n).hidden=n!==v);
 const load=()=>{try{const s=JSON.parse(localStorage.getItem(K));if(s&&V[s.i])return s}catch(e){}return null};
 const store=s=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
 let cur=load();
@@ -232,7 +237,9 @@ $('share').onclick=async()=>{
   try{if(navigator.share){await navigator.share({title:'2027 말씀뽑기',text:t,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(t+' '+u);$('msg').textContent='링크를 복사했어요.'}catch(e){$('msg').textContent=u}
 };
-if(cur){$('nm').value=cur.name||'';render()}else show('start');
+const td=new Date(),tds=td.getFullYear()+'-'+String(td.getMonth()+1).padStart(2,'0')+'-'+String(td.getDate()).padStart(2,'0');
+if(tds<'2026-12-31'&&!/[?&]preview/.test(location.search))show('wait');
+else if(cur){$('nm').value=cur.name||'';render()}else show('start');
 }
 </script>
 </body></html>
