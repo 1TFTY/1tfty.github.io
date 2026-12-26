@@ -38,7 +38,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 section{padding:clamp(60px,8vw,104px) var(--gut)}
 .in{max-width:1160px;margin:auto}.mid{text-align:center}
 .lead{color:var(--soft);max-width:36em}.mid .lead{margin-inline:auto}
-.up{background:var(--up)}
+#about,#sermon,#way,footer{background:var(--bg)}.up{background:var(--up)}
+/* 사파리에서 색이 늦게 바뀌지 않도록 칸마다 직접 지정합니다 */
+html[data-theme=light],[data-theme=light] :is(body,#about,#sermon,#way,footer){background:#fff;color:#1f1f1f}[data-theme=light] .up{background:#f4f2ef;color:#1f1f1f}
 .btn{font-size:15px;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border:1.5px solid var(--ink);border-radius:99px;font-weight:600;text-decoration:none;transition:background .2s,color .2s}
 .btn:hover,.btn.on{background:var(--ink);color:var(--bg)}.btn.on:hover{background:var(--gold);border-color:var(--gold)}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}.mid .btns{justify-content:center}
@@ -46,7 +48,7 @@ section{padding:clamp(60px,8vw,104px) var(--gut)}
 header{position:fixed;inset:0 0 auto;z-index:20;height:64px;padding:0 var(--gut);background:var(--bar);color:var(--ink);display:flex;align-items:center;justify-content:space-between;transition:background .3s}
 html:not(.open,[data-theme=light]) header.clear{background:#0004}
 header>a{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;text-decoration:none;min-height:44px}
-header img{width:52px;filter:var(--logo)}[data-theme=light] header{box-shadow:0 1px var(--line)}[data-theme=light]:not(.open) header{background:#fffffff2}[data-theme=light]:not(.open) header.clear{--ink:#000;background:#fff4;box-shadow:none}[data-theme=light]:not(.open) header.clear>*{filter:drop-shadow(0 0 5px #fffa)}
+header img{width:52px;filter:var(--logo)}[data-theme=light] header{box-shadow:0 1px var(--line)}[data-theme=light]:not(.open) header{background:#fffffff2}[data-theme=light]:not(.open) header.clear{--ink:#fff;--logo:none;background:#fff4;box-shadow:none}[data-theme=light]:not(.open) header.clear>*{filter:drop-shadow(0 0 3px #0009)}
 .soc{display:flex;margin-left:auto;margin-right:10px}.soc :is(a,button){width:44px;height:44px;padding:0;display:grid;place-items:center}.soc svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2}.soc svg [fill]{fill:var(--ink)}.soc :is(a,button):hover{opacity:.7}#th .moon,[data-theme=light] #th .sun{display:none}[data-theme=light] #th .moon{display:block}
 /* 윗줄 바로가기 */
 .quick{display:flex;gap:4px;margin-left:auto}.quick a{display:flex;align-items:center;min-height:44px;padding:0 14px;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap}.quick a:hover{opacity:.7}.quick+.soc{margin-left:14px}
