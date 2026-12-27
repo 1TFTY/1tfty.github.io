@@ -5,7 +5,7 @@
 <meta name="description" content="2027년, 나에게 주시는 말씀 한 구절을 뽑아 보세요. 온세계교회 1청년함대 CLOSER.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="2027 나의 말씀 뽑기 · 1TFTY">
-<meta property="og:description" content="하나님께 가까이, 서로에게 가까이. 2027년 나에게 주시는 말씀을 뽑아 보세요.">
+<meta property="og:description" content="하나님께 가까이, 사람에게 가까이. 2027년 나에게 주시는 말씀을 뽑아 보세요.">
 <meta property="og:url" content="https://1tfty.github.io/word/">
 <meta property="og:image" content="https://1tfty.github.io/img/closer.jpg">
 <meta name="theme-color" content="#111111">
@@ -64,7 +64,7 @@ footer a{color:inherit}
 
 <section class="view" id="v-start">
   <h1>2027,<br>나에게 주시는<br><em>말씀</em> 한 구절</h1>
-  <p class="lead">하나님께 가까이, 서로에게 가까이.<br>기도하는 마음으로 한 구절을 뽑아 보세요.</p>
+  <p class="lead">하나님께 가까이, 사람에게 가까이.<br>기도하는 마음으로 한 구절을 뽑아 보세요.</p>
   <label for="nm">이름 (선택)</label>
   <input id="nm" maxlength="10" placeholder="예: 김은혜" autocomplete="name">
   <button class="btn acc" id="draw">말씀 뽑기</button>
@@ -164,7 +164,7 @@ async function makeImage(){
   x.fillStyle='#a3a09b';x.font='400 36px "Noto Sans KR"';x.fillText((cur.name?cur.name+'님의 ':'나의 ')+'2027년의 말씀',L,y-120);
   x.font=`400 ${fs}px "Gowun Batang", serif`;x.fillStyle='#f4f2ee';lines.forEach((l,i)=>x.fillText(l,L,y+lh*i+lh/2));
   y+=lines.length*lh+60;x.fillStyle='#ff7a5c';x.fillRect(L,y-1,60,3);x.font='500 38px "Noto Sans KR"';x.fillText(ref,L+86,y+2);
-  x.fillStyle='#f4f2ee';x.globalAlpha=.25;x.fillRect(L,H-260,W-L*2,1);x.globalAlpha=.7;x.font='400 28px "Noto Sans KR"';x.fillText('하나님께 가까이, 서로에게 가까이',L,H-200);
+  x.fillStyle='#f4f2ee';x.globalAlpha=.25;x.fillRect(L,H-260,W-L*2,1);x.globalAlpha=.7;x.font='400 28px "Noto Sans KR"';x.fillText('하나님께 가까이, 사람에게 가까이',L,H-200);
   x.globalAlpha=1;x.fillStyle='#ff7a5c';x.font='500 34px Jost, sans-serif';x.textAlign='right';x.fillText('C L O S E R',W-L,H-200);x.textAlign='left';
   x.fillStyle='#77736e';x.font='400 24px "Noto Sans KR"';x.fillText('1tfty.github.io/word · 개역개정',L,H-140);
   return new Promise(r=>c.toBlob(r,'image/png'));
