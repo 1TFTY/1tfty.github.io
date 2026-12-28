@@ -96,7 +96,7 @@ footer a{color:inherit}
   <div class="row"><button class="btn line" id="share">친구에게 공유</button><button class="btn line" id="again">다시 뽑기</button></div>
   <div class="confirm" id="cf" hidden>
     <p><b>다시 뽑을까요?</b></p>
-    <p style="color:var(--mut)">지금 말씀은 사라지고 새 말씀으로 바뀌어요.</p>
+    <p style="color:var(--mut)">지금 말씀은 사라지고 새 말씀으로 바뀌어요. 다시 뽑기는 <b style="color:var(--ink)">한 번만</b> 할 수 있어요.</p>
     <div class="row"><button class="btn line" id="cfno">그대로 둘게요</button><button class="btn acc" id="cfyes" style="min-height:48px;font-size:15px">다시 뽑기</button></div>
   </div>
   <p class="hint" id="msg" aria-live="polite"></p>
@@ -147,14 +147,17 @@ const V=window.VERSES||[];
 const $=id=>document.getElementById(id), K=window.TEST?'1tfty-word-test-'+window.TEST:'1tfty-word-2027';
 const show=v=>['wait','start','shuffle','result'].forEach(n=>$('v-'+n).hidden=n!==v);
 const load=()=>{try{const s=JSON.parse(localStorage.getItem(K));if(s){const i=V.findIndex(v=>v[0]===s.r);if(i>=0){s.i=i;return s}}}catch(e){}return null};
-const store=s=>{try{localStorage.setItem(K,JSON.stringify({r:V[s.i][0],name:s.name,at:s.at}))}catch(e){}};
+const store=s=>{try{localStorage.setItem(K,JSON.stringify({r:V[s.i][0],name:s.name,at:s.at,re:s.re||0}))}catch(e){}};
 let cur=load(),linked=true;
 function pick(prev){if(V.length<2)return 0;let i;do{i=Math.floor(Math.random()*V.length)}while(i===prev);return i}
 function render(){
   const [ref,txt]=V[cur.i];
   $('rwho').textContent=cur.name?cur.name+'님의 ':'나의 ';
   $('rtext').textContent=txt;$('rref').textContent=ref;
-  $('cf').hidden=true;$('msg').textContent='';$('shot').hidden=true;show('result');
+  $('cf').hidden=true;$('msg').textContent='';$('shot').hidden=true;
+  // 다시 뽑기는 한 번만 (테스트에서는 제한 없음)
+  const done=!window.TEST&&cur.re>=1;$('again').hidden=done;$('share').parentNode.style.gridTemplateColumns=done?'1fr':'';
+  show('result');
 }
 async function choose(prev){
   let on=true;
@@ -165,12 +168,12 @@ function draw(prev){
   const name=$('nm').value.trim().slice(0,10)||(cur&&cur.name)||'';
   show('shuffle');
   const t0=Date.now(),wait=matchMedia('(prefers-reduced-motion:reduce)').matches?300:1800;
-  choose(prev).then(i=>setTimeout(()=>{cur={i,name,at:Date.now()};store(cur);render();if(window.TEST)testDone()},Math.max(0,wait-(Date.now()-t0))));
+  choose(prev).then(i=>setTimeout(()=>{cur={i,name,at:Date.now(),re:prev>=0?(cur&&cur.re||0)+1:0};store(cur);render();if(window.TEST)testDone()},Math.max(0,wait-(Date.now()-t0))));
 }
 $('draw').onclick=()=>draw(-1);
 $('again').onclick=()=>{if(window.TEST)draw(cur?cur.i:-1);else $('cf').hidden=false};
 $('cfno').onclick=()=>{$('cf').hidden=true};
-$('cfyes').onclick=()=>draw(cur?cur.i:-1);
+$('cfyes').onclick=()=>{if(cur&&!cur.re)draw(cur.i)};
 
 function wrap(ctx,text,maxW){const out=[];let line='';for(const w of text.split(' ')){const t=line?line+' '+w:w;if(line&&ctx.measureText(t).width>maxW){out.push(line);line=w}else line=t}if(line)out.push(line);return out}
 const img=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
