@@ -6,7 +6,7 @@ const get=async n=>{const r=await fetch(DB+n);return r.ok?val({mapValue:await r.
 const drawn=()=>{try{return !!localStorage.getItem('1tfty-word-2027')}catch{return false}};
 // 영상 팝업은 여기에 직접 적습니다. end 날짜가 지나면 저절로 나오지 않습니다.
 const FIXED=[{video:'img/award.mp4',image:'img/award.jpg',title:'2026 연말 어워드',when:'12월 27일 주일 오후 2시 30분',text:'이번 주일만 평소보다 일찍 시작합니다',end:'2026-12-27'},
-  {image:'img/word.jpg',title:'2027 나의 말씀 뽑기',when:'1월 11일까지',text:'새해에 붙들 말씀 한 구절을 뽑아 보세요',link:'https://1tfty.github.io/word/',button:drawn()?'내 말씀 보기':'말씀 뽑기',start:'2026-12-31',end:'2027-01-11'}];
+  {image:'img/word.jpg?2',title:'2027 나의 말씀 뽑기',when:'1월 11일까지',text:'새해에 붙들 말씀 한 구절을 영수증으로 받아 보세요',link:'https://1tfty.github.io/word/',button:drawn()?'내 말씀 보기':'말씀 뽑기',start:'2026-12-31',end:'2027-01-11'}];
 const KEY='1tfty-popup-hide', d=new Date(), today=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 // data-until 날짜까지만 보이는 안내
 document.querySelectorAll('[data-until]').forEach(e=>{e.hidden=today>e.dataset.until});
