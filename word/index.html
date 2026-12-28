@@ -7,19 +7,20 @@
 <meta property="og:title" content="2027 나의 말씀 뽑기 · 1TFTY">
 <meta property="og:description" content="하나님께 가까이, 사람에게 가까이. 2027년 나에게 주시는 말씀을 뽑아 보세요.">
 <meta property="og:url" content="https://1tfty.github.io/word/">
-<meta property="og:image" content="https://1tfty.github.io/img/word-og.jpg?2">
+<meta property="og:image" content="https://1tfty.github.io/img/word-og.jpg?3">
 <meta name="theme-color" content="#ff5a1f">
 <link rel="icon" href="../img/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=Space+Mono&family=Anton&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono&family=Anton&display=swap" rel="stylesheet">
 <style>
 /* 말씀 영수증 */
+@font-face{font-family:"Wanted Sans";src:url(../fonts/WantedSans-500.subset.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Wanted Sans";src:url(../fonts/WantedSans-600.subset.woff2) format("woff2");font-weight:600 700;font-display:swap}
 :root{color-scheme:light;--bg:#ff5a1f;--ink:#191919;--paper:#fdfcf8;--mut:#66615b;--acc:#c93a05}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;word-break:keep-all;overflow-x:clip;
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "Wanted Sans","Apple SD Gothic Neo",system-ui,sans-serif;word-break:keep-all;overflow-x:clip;
   padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-body::before{content:"2027";position:fixed;z-index:-1;left:-14px;top:40px;font:400 min(62vw,460px)/.85 Anton,sans-serif;color:#ff6f38;letter-spacing:-.02em}
 main{max-width:440px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
 .logo{display:block;background:#191919;-webkit-mask:url(../img/logo-white.png) center/contain no-repeat;mask:url(../img/logo-white.png) center/contain no-repeat;width:58px;height:26px}
 .top{display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.35}
@@ -29,10 +30,10 @@ main{max-width:440px;margin:0 auto;min-height:100%;display:flex;flex-direction:c
 h1{font-weight:700;font-size:44px;line-height:1.18;letter-spacing:-.05em;margin:0 0 14px}
 .lead{font-size:17px;margin:0 0 28px}
 label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
-input{width:100%;font:500 16px "IBM Plex Sans KR",sans-serif;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:0;padding:13px 14px}
+input{width:100%;font:500 16px "Wanted Sans",sans-serif;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:0;padding:13px 14px}
 input::placeholder{color:#77726b}
 input:focus,button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.btn{display:block;width:100%;min-height:56px;margin-top:14px;border:2px solid var(--ink);border-radius:0;background:var(--ink);color:#fff;font:700 18px "IBM Plex Sans KR",sans-serif;cursor:pointer}
+.btn{display:block;width:100%;min-height:56px;margin-top:14px;border:2px solid var(--ink);border-radius:0;background:var(--ink);color:#fff;font:700 18px "Wanted Sans",sans-serif;cursor:pointer}
 .btn.line{background:transparent;color:var(--ink);font-size:16px;min-height:50px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row .btn{margin-top:10px}
 .hint{font-size:15px;margin:12px 0 0;text-align:center}
@@ -193,11 +194,11 @@ $('cfyes').onclick=()=>{if(cur&&!cur.re)draw(cur.i)};
 function wrap(ctx,text,maxW){const out=[];let line='';for(const w of text.split(' ')){const t=line?line+' '+w:w;if(line&&ctx.measureText(t).width>maxW){out.push(line);line=w}else line=t}if(line)out.push(line);return out}
 const img=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
 async function makeImage(){
-  const c=$('cv'),x=c.getContext('2d'),W=1080,H=1920,[ref,txt]=V[cur.i],who=cur.name||'나',K='"IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif';
+  const c=$('cv'),x=c.getContext('2d'),W=1080,H=1920,[ref,txt]=V[cur.i],who=cur.name||'나',K='"Wanted Sans","Apple SD Gothic Neo",sans-serif';
   const all=txt+ref+who+'2027 말씀 영수증온세계교회 1청년함대받는 사람발급일사용 기간년 한 해결제 금액0원 (은혜)찍으면 나도 말씀 뽑기0123456789.';
-  try{await Promise.all([document.fonts.load('700 50px "IBM Plex Sans KR"',all),document.fonts.load('500 50px "IBM Plex Sans KR"',all),document.fonts.load('400 24px "Space Mono"','1tfty.github.io/word'),document.fonts.load('400 600px Anton','2027 1TFTY')])}catch(e){}
+  try{await Promise.all([document.fonts.load('700 50px "Wanted Sans"',all),document.fonts.load('500 50px "Wanted Sans"',all),document.fonts.load('400 24px "Space Mono"','1tfty.github.io/word'),document.fonts.load('400 600px Anton','2027 1TFTY')])}catch(e){}
   x.setTransform(1,0,0,1,0,0);x.shadowColor='transparent';x.fillStyle='#ff5a1f';x.fillRect(0,0,W,H);x.textBaseline='alphabetic';x.textAlign='left';
-  x.fillStyle='#ff7a45';x.font='400 660px Anton, sans-serif';x.fillText('2027',-28,530);x.fillText('1TFTY',-28,1960);
+  x.fillStyle='#ff6a33';x.font='400 660px Anton, sans-serif';x.fillText('2027',-28,530);x.fillText('1TFTY',-28,1960);
   // 영수증 크기는 말씀 길이에 맞춥니다
   const pw=840,px=(W-pw)/2,L=px+66,R=px+pw-66,iw=R-L;let fs=58,lines;
   const sp=v=>{try{x.letterSpacing=v+'px'}catch(e){}};
