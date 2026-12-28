@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<script>if(location.protocol==='http:'&&/(^|\.)1tfty\.com$/.test(location.hostname))location.replace('https://1tfty.com'+location.pathname+location.search+location.hash)</script>
+<script>if(location.protocol==='http:'&&/(^|\.)1tfty\.com$/.test(location.hostname))location.replace('https://www.1tfty.com'+location.pathname+location.search+location.hash)</script>
 <title>2027 말씀뽑기 | 1청년함대</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="2027년, 나에게 주시는 말씀 한 구절을 뽑아 보세요. 온세계교회 1청년함대 CLOSER.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="2027 나의 말씀 뽑기 · 1TFTY">
 <meta property="og:description" content="하나님께 가까이, 사람에게 가까이. 2027년 나에게 주시는 말씀을 뽑아 보세요.">
-<meta property="og:url" content="https://1tfty.com/word/">
-<meta property="og:image" content="https://1tfty.com/img/word-og.jpg?6">
+<meta property="og:url" content="https://www.1tfty.com/word/">
+<meta property="og:image" content="https://www.1tfty.com/img/word-og.jpg?6">
 <meta name="theme-color" content="#ff5a1f">
 <link rel="icon" href="../img/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -235,7 +235,7 @@ $('save').onclick=async()=>{
   $('msg').textContent='저장이 안 되면 아래 그림을 길게 눌러 저장하세요.';
 };
 $('share').onclick=async()=>{
-  const u=window.TEST?location.href:'https://1tfty.com/word/',t=window.TEST?'말씀뽑기 테스트입니다. 여러 번 뽑아 보고 겹치는 말씀이 있는지 봐 주세요.':'2027년, 나에게 주시는 말씀 한 구절을 뽑아 보세요 🙌';
+  const u=window.TEST?location.href:'https://www.1tfty.com/word/',t=window.TEST?'말씀뽑기 테스트입니다. 여러 번 뽑아 보고 겹치는 말씀이 있는지 봐 주세요.':'2027년, 나에게 주시는 말씀 한 구절을 뽑아 보세요 🙌';
   try{if(navigator.share){await navigator.share({title:'2027 말씀뽑기',text:t,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(t+' '+u);$('msg').textContent='링크를 복사했어요.'}catch(e){$('msg').textContent=u}
 };
