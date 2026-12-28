@@ -7,7 +7,7 @@
 <meta property="og:title" content="2027 나의 말씀 뽑기 · 1TFTY">
 <meta property="og:description" content="하나님께 가까이, 사람에게 가까이. 2027년 나에게 주시는 말씀을 뽑아 보세요.">
 <meta property="og:url" content="https://1tfty.github.io/word/">
-<meta property="og:image" content="https://1tfty.github.io/img/word-og.jpg">
+<meta property="og:image" content="https://1tfty.github.io/img/word-og.jpg?2">
 <meta name="theme-color" content="#ff5a1f">
 <link rel="icon" href="../img/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,7 +39,7 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-
 /* 출력되는 영수증 */
 .slot{position:relative;z-index:2;height:14px;margin:0 -4px;border-radius:7px;background:#191919;box-shadow:inset 0 -4px 0 #000}
 .out{overflow:hidden;margin:-7px -16px 0;padding:0 24px 34px}
-.paper{background:var(--paper);padding:40px 22px 34px;--z:10px;
+.paper{background:var(--paper);clip-path:inset(0 0 1px);padding:40px 22px 34px;--z:10px;
   -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/calc(2*var(--z)) 100% repeat-x;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/calc(2*var(--z)) 100% repeat-x}
 .print{height:250px}.print .paper{height:236px;animation:feed 1.8s steps(9) both}
 @keyframes feed{from{transform:translateY(-100%)}to{transform:none}}
@@ -55,8 +55,7 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-
 .paper blockquote{margin:0;font-weight:700;font-size:23px;line-height:1.5;letter-spacing:-.035em}
 .paper .ref{margin-top:10px;color:var(--acc);font-weight:700;font-size:17px}
 .paper .tot{display:flex;justify-content:space-between;margin:0;font-size:19px;font-weight:700}
-.paper .bar{display:block;width:210px;height:44px;margin:0 auto}
-.paper .url{margin:6px 0 0;text-align:center;font:400 12px "Space Mono",monospace}
+.paper .qr{display:flex;align-items:center;gap:16px}.paper .qr svg{flex:none;width:96px;height:96px}.paper .qr p{margin:0;line-height:1.35}.paper .qr b{font-size:17px}.paper .qr span{display:block;margin-top:6px;font:400 11px "Space Mono",monospace}
 .confirm{margin-top:12px;background:var(--paper);border:2px solid var(--ink);padding:14px}
 .confirm p{margin:0 0 4px;font-size:15px}
 #shot{display:block;width:100%;margin-top:12px}
@@ -97,7 +96,7 @@ footer a{color:inherit}
     <dl><dt>받는 사람</dt><dd id="rwho"></dd><dt>발급일</dt><dd id="rday"></dd><dt>사용 기간</dt><dd>2027년 한 해</dd></dl><hr>
     <blockquote id="rtext"></blockquote><div class="ref" id="rref"></div><hr>
     <p class="tot"><span>결제 금액</span><span>0원 (은혜)</span></p><hr>
-    <canvas class="bar" id="rbar" width="630" height="132" aria-hidden="true"></canvas><p class="url">1tfty.github.io/word</p>
+    <div class="qr"><svg viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="말씀 뽑기로 들어가는 QR코드"><path id="qrp" fill="#191919" d="M0 0h7v1h-7zM8 0h1v1h-1zM10 0h2v1h-2zM13 0h3v1h-3zM18 0h1v1h-1zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM15 1h1v1h-1zM17 1h2v1h-2zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h3v1h-3zM12 2h2v1h-2zM17 2h1v1h-1zM19 2h2v1h-2zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h2v1h-2zM15 3h3v1h-3zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h3v1h-3zM15 4h2v1h-2zM18 4h1v1h-1zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM11 5h1v1h-1zM13 5h2v1h-2zM16 5h3v1h-3zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM18 7h3v1h-3zM0 8h1v1h-1zM2 8h1v1h-1zM6 8h2v1h-2zM9 8h1v1h-1zM11 8h3v1h-3zM15 8h2v1h-2zM20 8h1v1h-1zM23 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM0 9h1v1h-1zM2 9h1v1h-1zM5 9h1v1h-1zM7 9h2v1h-2zM10 9h1v1h-1zM16 9h1v1h-1zM18 9h2v1h-2zM21 9h3v1h-3zM27 9h2v1h-2zM0 10h5v1h-5zM6 10h2v1h-2zM9 10h2v1h-2zM13 10h2v1h-2zM16 10h1v1h-1zM19 10h3v1h-3zM23 10h4v1h-4zM28 10h1v1h-1zM0 11h1v1h-1zM2 11h2v1h-2zM7 11h1v1h-1zM9 11h2v1h-2zM14 11h3v1h-3zM18 11h2v1h-2zM21 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM3 12h2v1h-2zM6 12h2v1h-2zM9 12h1v1h-1zM11 12h4v1h-4zM19 12h4v1h-4zM28 12h1v1h-1zM0 13h1v1h-1zM2 13h2v1h-2zM7 13h3v1h-3zM11 13h1v1h-1zM13 13h2v1h-2zM17 13h1v1h-1zM19 13h2v1h-2zM22 13h2v1h-2zM27 13h2v1h-2zM0 14h3v1h-3zM4 14h5v1h-5zM15 14h1v1h-1zM19 14h1v1h-1zM23 14h1v1h-1zM28 14h1v1h-1zM0 15h4v1h-4zM5 15h1v1h-1zM7 15h1v1h-1zM10 15h2v1h-2zM13 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM22 15h2v1h-2zM0 16h1v1h-1zM2 16h1v1h-1zM5 16h3v1h-3zM9 16h2v1h-2zM13 16h1v1h-1zM15 16h2v1h-2zM19 16h1v1h-1zM22 16h2v1h-2zM28 16h1v1h-1zM1 17h1v1h-1zM3 17h2v1h-2zM8 17h2v1h-2zM12 17h1v1h-1zM16 17h1v1h-1zM18 17h3v1h-3zM22 17h2v1h-2zM26 17h3v1h-3zM0 18h3v1h-3zM4 18h4v1h-4zM10 18h1v1h-1zM12 18h3v1h-3zM16 18h1v1h-1zM18 18h3v1h-3zM22 18h4v1h-4zM28 18h1v1h-1zM3 19h2v1h-2zM7 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM14 19h3v1h-3zM21 19h3v1h-3zM0 20h3v1h-3zM5 20h2v1h-2zM8 20h1v1h-1zM10 20h2v1h-2zM13 20h2v1h-2zM20 20h6v1h-6zM27 20h1v1h-1zM8 21h2v1h-2zM11 21h1v1h-1zM13 21h2v1h-2zM20 21h1v1h-1zM24 21h3v1h-3zM28 21h1v1h-1zM0 22h7v1h-7zM8 22h1v1h-1zM15 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM28 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM12 23h2v1h-2zM19 23h2v1h-2zM24 23h1v1h-1zM27 23h1v1h-1zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM10 24h2v1h-2zM13 24h1v1h-1zM15 24h2v1h-2zM18 24h8v1h-8zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM13 25h1v1h-1zM16 25h2v1h-2zM21 25h1v1h-1zM23 25h5v1h-5zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM13 26h2v1h-2zM16 26h1v1h-1zM20 26h2v1h-2zM24 26h1v1h-1zM27 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM11 27h1v1h-1zM15 27h2v1h-2zM18 27h3v1h-3zM22 27h2v1h-2zM0 28h7v1h-7zM8 28h1v1h-1zM10 28h4v1h-4zM16 28h3v1h-3zM20 28h1v1h-1zM22 28h3v1h-3zM28 28h1v1h-1z"/></svg><p><b>찍으면 나도<br>말씀 뽑기</b><span>1tfty.github.io/word</span></p></div>
   </div></div></div>
   <button class="btn" id="save">이미지로 저장하기</button>
   <div class="row"><button class="btn line" id="share">친구에게 공유</button><button class="btn line" id="again">다시 뽑기</button></div>
@@ -158,13 +157,9 @@ const store=s=>{try{localStorage.setItem(K,JSON.stringify({r:V[s.i][0],name:s.na
 let cur=load(),linked=true;
 function pick(prev){if(V.length<2)return 0;let i;do{i=Math.floor(Math.random()*V.length)}while(i===prev);return i}
 const day=t=>{const d=new Date(t);return d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'.'};
-// 바코드는 장식입니다. 같은 말씀이면 늘 같은 모양이 나옵니다.
-function bars(x,ref,X,Y,W,H){let s=7;for(const c of ref)s=(s*31+c.charCodeAt(0))>>>0;const a=[];for(let i=0,t=0;i<95;i++){s=(Math.imul(s,1103515245)+12345)>>>0;const w=1+(s>>>16)%(i%2?3:4);a.push(w);t+=w;if(i===94)a.t=t}
-  let p=X;x.fillStyle='#191919';a.forEach((w,i)=>{w*=W/a.t;if(!(i%2))x.fillRect(p,Y,w,H);p+=w})}
 function render(){
   const [ref,txt]=V[cur.i];
   $('rwho').textContent=cur.name||'나';$('rday').textContent=day(cur.at);
-  {const b=$('rbar'),x=b.getContext('2d');x.clearRect(0,0,b.width,b.height);bars(x,ref,0,0,b.width,b.height)}
   $('rtext').textContent=txt;$('rref').textContent=ref;
   $('cf').hidden=true;$('msg').textContent='';$('shot').hidden=true;
   // 다시 뽑기는 한 번만 (테스트에서는 제한 없음)
@@ -191,7 +186,7 @@ function wrap(ctx,text,maxW){const out=[];let line='';for(const w of text.split(
 const img=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
 async function makeImage(){
   const c=$('cv'),x=c.getContext('2d'),W=1080,H=1920,[ref,txt]=V[cur.i],who=cur.name||'나',K='"IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif';
-  const all=txt+ref+who+'2027 말씀 영수증온세계교회 1청년함대받는 사람발급일사용 기간년 한 해결제 금액0원 (은혜)0123456789.';
+  const all=txt+ref+who+'2027 말씀 영수증온세계교회 1청년함대받는 사람발급일사용 기간년 한 해결제 금액0원 (은혜)찍으면 나도 말씀 뽑기0123456789.';
   try{await Promise.all([document.fonts.load('700 50px "IBM Plex Sans KR"',all),document.fonts.load('500 50px "IBM Plex Sans KR"',all),document.fonts.load('400 24px "Space Mono"','1tfty.github.io/word'),document.fonts.load('400 600px Anton','2027 1TFTY')])}catch(e){}
   x.setTransform(1,0,0,1,0,0);x.shadowColor='transparent';x.fillStyle='#ff5a1f';x.fillRect(0,0,W,H);x.textBaseline='alphabetic';x.textAlign='left';
   x.fillStyle='#ff7a45';x.font='400 660px Anton, sans-serif';x.fillText('2027',-28,530);x.fillText('1TFTY',-28,1960);
@@ -199,7 +194,7 @@ async function makeImage(){
   const pw=840,px=(W-pw)/2,L=px+66,R=px+pw-66,iw=R-L;let fs=58,lines;
   const sp=v=>{try{x.letterSpacing=v+'px'}catch(e){}};
   for(;;){x.font=`700 ${fs}px ${K}`;sp(-fs*.035);lines=wrap(x,txt,iw);if(lines.length*fs*1.5<=640||fs<=40)break;fs-=2}
-  const vh=lines.length*fs*1.5,ph=968+vh,py=(H-ph)/2;
+  const vh=lines.length*fs*1.5,ph=1050+vh,py=(H-ph)/2;
   x.translate(W/2,H/2);x.rotate(-2.2*Math.PI/180);x.translate(-W/2,-H/2);
   const n=28,zw=pw/n,z=20;x.beginPath();x.moveTo(px,py+z);for(let i=0;i<n;i++){x.lineTo(px+zw*(i+.5),py);x.lineTo(px+zw*(i+1),py+z)}x.lineTo(px+pw,py+ph-z);for(let i=n;i>0;i--){x.lineTo(px+zw*(i-.5),py+ph);x.lineTo(px+zw*(i-1),py+ph-z)}x.closePath();
   x.shadowColor='#7a1d0088';x.shadowBlur=60;x.shadowOffsetY=34;x.fillStyle='#fdfcf8';x.fill();x.shadowColor='transparent';x.shadowBlur=x.shadowOffsetY=0;
@@ -211,7 +206,9 @@ async function makeImage(){
   y+=58;for(const [a,b] of [['받는 사람',who],['발급일',day(cur.at)],['사용 기간','2027년 한 해']]){T(a,L,y,'500 32px');T(b,R,y,'700 32px',ink,'right');y+=52}y-=16;dash();
   y+=30;lines.forEach((l,i)=>T(l,L,y+fs*1.5*i+fs*1.12,`700 ${fs}px`,ink,'left',-fs*.035));y+=vh+48;T(ref,L,y,'700 38px','#c93a05');y+=42;dash();
   y+=60;T('결제 금액',L,y,'700 42px');T('0원 (은혜)',R,y,'700 42px',ink,'right');y+=38;dash();
-  y+=38;bars(x,ref,W/2-255,y,510,104);y+=148;x.font='400 26px "Space Mono",monospace';sp(0);x.textAlign='center';x.fillText('1tfty.github.io/word',W/2,y);
+  // QR코드 (https://1tfty.github.io/word/)
+  y+=36;{const m=8,q=29*m;x.save();x.translate(L,y);x.scale(m,m);x.fillStyle=ink;x.fill(new Path2D($('qrp').getAttribute('d')));x.restore();
+  T('찍으면 나도',L+q+40,y+74,'700 40px');T('말씀 뽑기',L+q+40,y+126,'700 40px');x.font='400 25px "Space Mono",monospace';sp(0);x.fillText('1tfty.github.io/word',L+q+40,y+186)}
   return new Promise(r=>c.toBlob(r,'image/png'));
 }
 $('save').onclick=async()=>{
