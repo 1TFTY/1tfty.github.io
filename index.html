@@ -81,6 +81,7 @@ header img{width:52px;filter:var(--logo)}[data-theme=light] header{box-shadow:0 
 .hero>div{position:relative;z-index:1}
 .hero h1{font-size:clamp(42px,6.5vw,76px);line-height:1.1;letter-spacing:-.02em}
 .hero p{font-weight:600;font-size:clamp(20px,2.2vw,27px);margin-top:8px}.hero small{display:block;font-size:15px;font-weight:400;color:#ddd;margin-top:12px}
+.hero .hw{margin-top:22px;font-weight:600;font-size:16px;color:#fff}
 .hero .cap{position:absolute;z-index:2;left:var(--gut);bottom:34px;margin:0;font-size:13px;font-weight:400;line-height:20px;color:#ddd;text-shadow:0 1px 4px #000a}
 .pz{position:absolute;z-index:2;right:var(--gut);bottom:22px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#0006}.pz:hover{background:#000a}.pz::before{content:"";width:16px;height:16px;background:#fff;clip-path:polygon(18% 0,100% 50%,18% 100%)}.pz.on::before{width:14px;clip-path:polygon(0 0,34% 0,34% 100%,66% 100%,66% 0,100% 0,100% 100%,0 100%)}
 
@@ -156,7 +157,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .fold:not([open])>.btn span+span,.fold[open]>.btn span:first-child{display:none}.fold .steps{margin-top:32px}
 .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}.chips li{display:grid;align-content:center;justify-items:center;text-align:center;min-height:68px;padding:8px 6px;border:1px solid #5a5a5a;border-radius:12px;font-weight:600;font-size:15px;line-height:1.45}@media(min-width:700px){.chips.four{grid-template-columns:repeat(4,minmax(0,1fr))}}.ld{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px}.ld small{font-size:15px;font-weight:600;color:var(--gold)}.chips small{font-weight:400;font-size:14px;color:var(--gold)}
 .fold+.btns{margin-top:12px}
-.map{margin-top:28px;aspect-ratio:4/3;max-height:440px;width:100%;border-radius:12px;overflow:hidden;background:#333}.map iframe{display:block;width:100%;height:100%;border:0}.map+.btns{margin-top:16px}.btns+.fold{margin-top:12px}
+.map{margin-top:28px;aspect-ratio:4/3;max-height:440px;width:100%;border-radius:12px;overflow:hidden;background:#333}.map iframe{display:block;width:100%;height:100%;border:0}.map+.btns{margin-top:16px}.btns+.fold,#way .fold{margin-top:12px}#more h2{text-align:center}
 .acc{margin-top:28px;border-top:1px solid var(--line)}.acc details{border-bottom:1px solid var(--line)}.acc summary{display:flex;align-items:center;justify-content:space-between;min-height:72px;padding-right:8px}.acc h3{font-size:clamp(18px,2vw,22px)}.acc summary:hover{opacity:.8}
 .acc .body{padding:4px 0 44px}.acc .body h3{font-size:18px}.acc .vals{margin-top:0;border-top:0}.acc .vals li:last-child{border-bottom:0;padding-bottom:0}.acc .org{margin-top:32px}
 /* 팝업: 화면을 가리지 않는 작은 카드 (휴대폰은 아래, PC는 오른쪽 아래) */
@@ -199,8 +200,8 @@ footer small{color:var(--mute);font-size:14px}
 <div><a href="https://pf.kakao.com/_Ylyxaxj" aria-label="새가족 카카오톡 채널" title="새가족 카카오톡 채널"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#fee500"/><path d="M12 5.2c-4.3 0-7.8 2.7-7.8 6.1 0 2.2 1.5 4.1 3.7 5.2l-.8 2.9c-.1.3.2.5.5.3l3.4-2.3 1 .1c4.3 0 7.8-2.8 7.8-6.2S16.3 5.2 12 5.2z" fill="#191600"/></svg></a><a href="https://sanghyun2612-ux.github.io/devotional/" aria-label="묵상 앱" title="묵상 앱"><img class="ic" src="img/app.png" alt=""></a><a href="https://youtube.com/@1tfty" aria-label="유튜브" title="유튜브"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#fff"/><rect x="3.4" y="5.9" width="17.2" height="12.2" rx="3.4" fill="#f00"/><path d="M10.2 9.3v5.4l4.7-2.7z" fill="#fff"/></svg></a><a href="https://www.instagram.com/1tfty" aria-label="인스타그램" title="인스타그램"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ig"/></svg></a></div>
 </nav>
 <main id="top">
-<section class="hero"><video autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"><source src="img/hero-m.mp4?2" type="video/mp4" media="(max-aspect-ratio:3/4)"><source src="img/hero.mp4?2" type="video/mp4"></video>
-<div><h1>1TFTY</h1><p lang="en">Welcome Home</p><small>온세계교회 1청년함대</small></div><button class="pz on" aria-label="배경 영상 멈춤"></button><p class="cap">2026 하반기 오픈워십 중</p></section>
+<section class="hero"><video autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"><source src="img/hero-m.mp4?3" type="video/mp4" media="(max-aspect-ratio:3/4)"><source src="img/hero.mp4?3" type="video/mp4"></video>
+<div><h1>1TFTY</h1><p lang="en">Welcome Home</p><small>온세계교회 1청년함대</small><small class="hw">주일 오후 2:50 · 본관 2층 은혜홀</small></div><button class="pz on" aria-label="배경 영상 멈춤"></button><p class="cap">2026 하반기 오픈워십 중</p></section>
 
 <section id="about" class="about mid"><div class="in">
 <h2>하나님을 사랑하는<br>청년 예배공동체입니다</h2>
@@ -223,7 +224,7 @@ footer small{color:var(--mute);font-size:14px}
 </ol>
 <div class="btns"><a class="btn" href="https://youtube.com/@1tfty"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#fff"/><rect x="3.4" y="5.9" width="17.2" height="12.2" rx="3.4" fill="#f00"/><path d="M10.2 9.3v5.4l4.7-2.7z" fill="#fff"/></svg>온라인예배 보기</a></div></div></div></section>
 
-<section id="sermon"><div class="in"><h2>예배 영상</h2>
+<section id="sermon"><div class="in mid"><h2>예배 영상</h2>
 <p class="lead" style="margin-top:14px">매 주일 함께 드리는 예배입니다. 가장 최근 영상이 먼저 나옵니다.</p>
 <!-- 1TFTY 채널의 예배 실시간 영상 목록. 새 예배가 올라오면 저절로 바뀝니다. -->
 <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UULVgAAO5mZIAV-w5cKYNWtigg&amp;rel=0&amp;playsinline=1" title="1청년함대 최근 주일예배 영상" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
@@ -231,7 +232,7 @@ footer small{color:var(--mute);font-size:14px}
 
 <section id="life" class="up"><div class="in mid"><h2>예배가 끝나도<br>항해는 함께합니다</h2>
 <ul class="grid" tabindex="0" aria-label="공동체의 삶, 옆으로 넘겨 보기">
-<li><img src="img/yebae.jpg" alt="찬양팀과 함께 손을 들고 찬양하는 청년들"><h3>예배</h3><p>매 주일 함께 하나님 앞에 나아갑니다. 누구나 올 수 있는 오픈예배입니다.</p></li>
+<li><img src="img/yebae.jpg" alt="찬양팀과 함께 손을 들고 찬양하는 청년들"><h3>예배</h3><p>매 주일 함께 하나님 앞에 나아갑니다.</p></li>
 <li><img src="img/mokjang.jpg" alt="함께 모여 웃으며 손을 든 청년들"><h3>목장</h3><p>목자와 목원이 작은 가족처럼 모여 받은 은혜와 기도제목을 나눕니다.</p></li>
 <li><img src="img/malsseum.jpg?2" alt="함께 앉아 말씀을 듣는 청년들"><h3>말씀</h3><p>주일에 들은 말씀을 월요일부터 금요일까지 앱에서 함께 묵상합니다.</p><p><a href="https://sanghyun2612-ux.github.io/devotional/"><img class="ic" src="img/app.png" alt="">묵상 앱 열기</a></p></li>
 <li><img src="img/gido.jpg" alt="둥글게 둘러서서 함께 기도하는 청년들"><h3>기도</h3><p>기도제목을 나누고 서로의 이름을 부르며 기도합니다. 혼자 두지 않습니다.</p></li>
@@ -243,7 +244,7 @@ footer small{color:var(--mute);font-size:14px}
 <p class="lead">2시 30분까지 은혜홀로 오시면 웰컴 드링크를 드려요. 혼자 오기 어색하거나 궁금한 것이 있으면 카카오톡 채널이나 인스타그램으로 먼저 말을 걸어 주세요.</p>
 <p class="wk" data-until="2026-12-27" hidden>12월 27일은 오후 2:30에 바로 시작합니다.<br>조금 일찍 와 주세요</p>
 <address>인천광역시 부평구 부흥로 422-10<span>온세계교회 본관 2층 은혜홀</span></address>
-<div class="btns"><a class="btn on" href="https://pf.kakao.com/_Ylyxaxj"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#fee500"/><path d="M12 5.2c-4.3 0-7.8 2.7-7.8 6.1 0 2.2 1.5 4.1 3.7 5.2l-.8 2.9c-.1.3.2.5.5.3l3.4-2.3 1 .1c4.3 0 7.8-2.8 7.8-6.2S16.3 5.2 12 5.2z" fill="#191600"/></svg>카카오톡 채널 추가</a><a class="btn" href="https://www.instagram.com/1tfty"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ig"/></svg>인스타그램으로 물어보기</a><a class="btn" href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%80%ED%8F%89%EA%B5%AC%20%EB%B6%80%ED%9D%A5%EB%A1%9C%20422-10">네이버 지도에서 찾기</a></div></div></section>
+<div class="btns"><a class="btn on" href="https://pf.kakao.com/_Ylyxaxj"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#fee500"/><path d="M12 5.2c-4.3 0-7.8 2.7-7.8 6.1 0 2.2 1.5 4.1 3.7 5.2l-.8 2.9c-.1.3.2.5.5.3l3.4-2.3 1 .1c4.3 0 7.8-2.8 7.8-6.2S16.3 5.2 12 5.2z" fill="#191600"/></svg>카카오톡 채널 추가</a><a class="btn" href="https://www.instagram.com/1tfty"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ig"/></svg>인스타그램으로 물어보기</a></div></div></section>
 
 <section id="join" class="up"><div class="in"><div class="mid"><h2>새가족 등록 절차</h2>
 <p class="lead" style="margin-top:14px">처음 오신 날부터 함께 항해하기까지, 곁에서 돕겠습니다</p></div>
@@ -258,10 +259,10 @@ footer small{color:var(--mute);font-size:14px}
 </ol>
 <div class="how"><h3>참여 방법</h3><p>로비에 마련된 새가족 등록 QR을 통해 등록카드를 작성하여 제출해 주시고, 안내에 따라 새가족 교육에 참여하실 수 있습니다.</p></div></details></div></section>
 
-<section id="way"><div class="in"><h2>오시는 길</h2>
-<p class="lead" style="margin-top:14px">인천광역시 부평구 부흥로 422-10, 온세계교회 본관 2층 은혜홀</p>
+<section id="way"><div class="in"><div class="mid"><h2>오시는 길</h2>
+<p class="lead" style="margin-top:14px"><span style="white-space:nowrap">인천광역시 부평구 부흥로 422-10</span> <span style="white-space:nowrap">온세계교회 본관 2층 은혜홀</span></p>
 <div class="map"><iframe src="https://maps.google.com/maps?q=%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%80%ED%8F%89%EA%B5%AC%20%EB%B6%80%ED%9D%A5%EB%A1%9C%20422-10&amp;z=16&amp;hl=ko&amp;output=embed" title="온세계교회 위치 지도" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-<div class="btns"><a class="btn" href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%80%ED%8F%89%EA%B5%AC%20%EB%B6%80%ED%9D%A5%EB%A1%9C%20422-10">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%80%ED%8F%89%EA%B5%AC%20%EB%B6%80%ED%9D%A5%EB%A1%9C%20422-10">카카오맵</a></div>
+<div class="btns"><a class="btn" href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%80%ED%8F%89%EA%B5%AC%20%EB%B6%80%ED%9D%A5%EB%A1%9C%20422-10">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%80%ED%8F%89%EA%B5%AC%20%EB%B6%80%ED%9D%A5%EB%A1%9C%20422-10">카카오맵</a></div></div>
 <details class="fold"><summary class="btn"><span>버스·주차 안내 보기</span><span>버스·주차 안내 접기</span></summary>
 <div class="way">
 <div><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M6 2h12a3 3 0 0 1 3 3v12a2 2 0 0 1-2 2v2a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-2H8v2a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-2a2 2 0 0 1-2-2V5a3 3 0 0 1 3-3zm-1 5v5h14V7zm2.500 7.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3zm9 0a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3z"/></svg>버스</h3>
@@ -293,7 +294,7 @@ footer small{color:var(--mute);font-size:14px}
 </div></details>
 <details id="teams"><summary><h3>사역팀</h3></summary><div class="body two">
 <div><h3 class="ld">예배와 콘텐츠를 섬기는 팀<small>총괄 지수현</small></h3><ul class="chips"><li>찬양팀<small>하수민</small></li><li>워십</li><li>실황(자막·조명)<small>정지엘</small></li><li>SNS 관리<small>이선정</small></li><li>콘텐츠 기획·제작<small>양하은</small></li><li>디자인·굿즈<small>정소엘</small></li></ul></div>
-<div><h3 class="ld">사람을 돌보고 세우는 팀<small>총괄 박주아</small></h3><ul class="chips"><li>목자단<small>박주아</small></li><li>새가족<small>박주아</small></li><li>웰컴팀</li><li>새내기·군지체<small>박주아</small></li><li>동아리<small>변서준</small></li></ul></div>
+<div><h3 class="ld">사람을 돌보고 세우는 팀<small>총괄 박주아</small></h3><ul class="chips"><li>목자단<small>박주아</small></li><li>새가족<small>박주아</small></li><li>웰컴팀<small>지수인</small></li><li>새내기·군지체<small>박주아</small></li><li>동아리<small>변서준</small></li></ul></div>
 </div></details>
 <details id="church"><summary><h3>온세계교회</h3></summary><div class="body">
 <div class="two"><div><p class="lead">1청년함대는 온세계교회에 속한 청년 공동체입니다. 온세계교회는 대한예수교장로회 합동 측에 소속된 교회입니다.</p>
@@ -317,8 +318,9 @@ footer small{color:var(--mute);font-size:14px}
 </main>
 <footer><img src="img/logo-white.png" alt="1TFTY 로고"><p>하나님께 가까이, 사람에게 가까이</p>
 <nav aria-label="바로가기"><a href="https://pf.kakao.com/_Ylyxaxj" aria-label="새가족 카카오톡 채널" title="새가족 카카오톡 채널"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#fee500"/><path d="M12 5.2c-4.3 0-7.8 2.7-7.8 6.1 0 2.2 1.5 4.1 3.7 5.2l-.8 2.9c-.1.3.2.5.5.3l3.4-2.3 1 .1c4.3 0 7.8-2.8 7.8-6.2S16.3 5.2 12 5.2z" fill="#191600"/></svg></a><a href="https://youtube.com/@1tfty" aria-label="유튜브" title="유튜브"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#fff"/><rect x="3.4" y="5.9" width="17.2" height="12.2" rx="3.4" fill="#f00"/><path d="M10.2 9.3v5.4l4.7-2.7z" fill="#fff"/></svg></a><a href="https://www.instagram.com/1tfty" aria-label="인스타그램" title="인스타그램"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ig"/></svg></a><a href="https://sanghyun2612-ux.github.io/devotional/" aria-label="묵상 앱" title="묵상 앱"><img class="ic" src="img/app.png" alt=""></a></nav>
-<p style="color:var(--soft);font-size:15px;margin-bottom:8px">인천광역시 부평구 부흥로 422-10</p><small>© 2026 1TFTY. All Rights Reserved.</small></footer>
+<p style="color:var(--soft);font-size:15px;margin-bottom:8px">인천광역시 부평구 부흥로 422-10</p><small>© <span id="yr">2026</span> 1TFTY. All Rights Reserved.</small></footer>
 <script>{
+document.getElementById('yr').textContent=Math.max(2026,new Date().getFullYear());
 const root=document.documentElement,mb=document.getElementById('mb'),menu=document.getElementById('menu');
 const set=o=>{root.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)};
 mb.onclick=()=>set(!root.classList.contains('open'));
