@@ -5,11 +5,20 @@
 *{box-sizing:border-box}body{margin:0;background:#1f1f1f;color:#fff;font:400 17px/1.65 P,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}main{max-width:520px;margin:auto;padding:40px 22px 60px}h1{font-size:26px;margin:0 0 10px}p{margin:0;color:#c9c9c9}
 .box{margin-top:26px;padding:20px;border-radius:14px;background:#2e2e2e;line-height:1.8}.box b{color:#fff;font-weight:600}
 a{display:flex;align-items:center;justify-content:center;min-height:56px;margin-top:14px;border-radius:99px;background:#fff;color:#1f1f1f;font-weight:600;text-decoration:none}a+a{background:none;color:#fff;border:1.5px solid #fff}
-#m{min-height:30px;margin-top:16px;color:#e3c27a}ol{margin:30px 0 0;padding-left:22px;color:#c9c9c9}li{margin-top:8px}</style></head>
+h2{font-size:18px;margin:34px 0 0}.box a{min-height:48px}#m{min-height:30px;margin-top:16px;color:#e3c27a}ol{margin:30px 0 0;padding-left:22px;color:#c9c9c9}li{margin-top:8px}</style></head>
 <body><main><h1>토스 송금 시험</h1><p>확인용 페이지입니다. 홈페이지에는 연결되어 있지 않습니다.</p>
 <p class="box">맞는 정보<br><b>기업은행 2010-111-001</b><br>예금주 <b>온세계교회</b></p>
-<div style="margin-top:26px"><a href="supertoss://send?bank=%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89&amp;accountNo=2010111001&amp;origin=qr">시험 1</a><a href="supertoss://send?bank=IBK%EA%B8%B0%EC%97%85&amp;accountNo=2010111001&amp;origin=qr">시험 2</a></div>
+<p class="box" id="w" hidden></p>
+<h2>1. 토스가 열리는지</h2><div><a data-t="" href="supertoss://">토스만 열기</a></div>
+<h2>2. 계좌가 채워지는지</h2><div><a data-t="send?bank=%EA%B8%B0%EC%97%85&amp;accountNo=2010111001&amp;origin=qr" href="supertoss://send?bank=%EA%B8%B0%EC%97%85&amp;accountNo=2010111001&amp;origin=qr">시험 A</a><a data-t="send?bank=%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89&amp;accountNo=2010111001&amp;origin=qr" href="supertoss://send?bank=%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89&amp;accountNo=2010111001&amp;origin=qr">시험 B</a><a data-t="send?bank=IBK%EA%B8%B0%EC%97%85&amp;accountNo=2010111001&amp;origin=qr" href="supertoss://send?bank=IBK%EA%B8%B0%EC%97%85&amp;accountNo=2010111001&amp;origin=qr">시험 C</a></div>
 <p id="m" role="status"></p>
-<ol><li>시험 1을 누릅니다. 토스가 열리는지 봅니다.</li><li>은행, 계좌번호, 예금주가 위와 똑같은지 봅니다.</li><li>보내는 분 이름을 고칠 수 있는지 봅니다.</li><li>잘 안 되면 시험 2를 눌러 봅니다.</li><li>돈은 보내지 말고 닫으셔도 됩니다.</li></ol>
-<script>document.querySelectorAll('a').forEach(a=>a.onclick=()=>{const m=document.getElementById('m');m.textContent='';setTimeout(()=>{if(!document.hidden)m.textContent='토스가 열리지 않았습니다. 토스 앱이 있는지 확인해 주세요.'},2500)})</script>
+<p>은행, 계좌번호, 예금주가 위와 똑같이 나오는 것이 있으면 됩니다. 돈은 보내지 말고 닫아 주세요.</p>
+<script>
+const u=navigator.userAgent,an=/Android/i.test(u),$=i=>document.getElementById(i),me=location.origin+'/toss/';
+if(/KAKAOTALK/i.test(u)){$('w').hidden=false;$('w').innerHTML='지금 카카오톡 안에서 열렸습니다.<a href="kakaotalk://web/openExternal?url='+encodeURIComponent(me)+'">사파리·크롬으로 열기</a>'}
+else if(/; wv\)|Instagram|FBAN|NAVER/i.test(u)||(/iPhone|iPad/.test(u)&&!/Safari\//.test(u))){$('w').hidden=false;$('w').textContent='지금 다른 앱 안에서 열렸습니다. 사파리나 크롬을 열고 주소창에 1tfty.com/toss 를 입력해 주세요.'}
+document.querySelectorAll('a[data-t]').forEach(a=>{
+  if(an)a.href='intent://'+a.dataset.t+'#Intent;scheme=supertoss;package=viva.republica.toss;end';
+  a.onclick=()=>{$('m').textContent='';setTimeout(()=>{if(!document.hidden)$('m').textContent='‘'+a.textContent+'’: 토스가 열리지 않았습니다.'},2500)}})
+</script>
 </main></body></html>
