@@ -99,7 +99,7 @@ header img{width:52px;filter:var(--logo)}[data-theme=light] header{box-shadow:0 
 .vals h3{font-size:clamp(18px,2vw,23px)}.vals p{color:var(--soft)}.vals small{font-size:14px;color:var(--gold);white-space:nowrap}
 
 .sun{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,88px);align-items:center}
-.sun>img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 50%}
+.ph{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ph img{width:100%;aspect-ratio:1;object-fit:cover}.ph img:first-child{grid-column:1/-1;aspect-ratio:4/3}
 .wk{width:fit-content;margin-top:20px;padding:8px 16px;border-radius:12px;background:#f07a2b;color:#1f1f1f;font-weight:600;font-size:15px;line-height:1.5}.mid .wk{margin-inline:auto}.wk[hidden]{display:none}
 .time{margin:36px 0 0}
 .time li{position:relative;padding:0 0 30px 34px;border-left:2px solid #6a6a6a}
@@ -182,7 +182,7 @@ footer nav a{flex-direction:column;justify-content:center;gap:10px;min-width:66p
 footer small{color:var(--mute);font-size:14px}
 @media(max-width:900px){.grid{flex-wrap:nowrap;justify-content:flex-start;gap:16px;margin:36px calc(var(--gut)*-1) 0;padding:0 var(--gut) 8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--gut);scrollbar-width:none}.grid::-webkit-scrollbar{display:none}.grid>li{flex:none;width:min(74vw,320px);scroll-snap-align:start}}
 @media(min-width:901px){.grid{gap:44px 32px;--g:32px;max-width:none}.grid img{aspect-ratio:3/2;margin-bottom:18px}}
-@media(max-width:700px){.sun,.two{grid-template-columns:minmax(0,1fr)}.sun>img{aspect-ratio:4/3}}
+@media(max-width:700px){.sun,.two{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="igg" cx=".28" cy="1.05" r="1.15"><stop offset="0" stop-color="#fd5"/><stop offset=".25" stop-color="#ff7a3d"/><stop offset=".5" stop-color="#e4337a"/><stop offset=".78" stop-color="#b03ac0"/><stop offset="1" stop-color="#5b51d8"/></radialGradient></defs><symbol id="ig" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="url(#igg)"/><rect x="4.7" y="4.7" width="14.6" height="14.6" rx="4.4" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="16.3" cy="7.7" r="1.05" fill="#fff"/></symbol></svg>
@@ -213,7 +213,7 @@ footer small{color:var(--mute);font-size:14px}
 <b>가까이 가는 사람들<br>하나님께 가까이, 사람에게 가까이</b>
 <p>“하나님을 가까이하라 그리하면 너희를 가까이하시리라”<br>야고보서 4:8</p></div></section>
 
-<section id="sunday" class="up"><div class="in sun"><img src="img/jesus.jpg" alt="예배를 준비한 예배실 무대">
+<section id="sunday" class="up"><div class="in sun"><div class="ph"><img src="img/sun-hall.jpg" alt="은혜홀에서 함께 예배하는 청년들"><img src="img/sun-praise.jpg" alt="찬양팀과 함께 찬양하는 청년들"><img src="img/sun-pray.jpg" alt="둥글게 모여 서로를 위해 기도하는 청년들"></div>
 <div><h2>주일 오후,<br>은혜홀에서 만나요</h2>
 <p class="lead" style="margin-top:18px">1청년함대 주일 예배는 누구나 참여하실 수 있는 오픈예배로 드려집니다.</p>
 <p class="wk" data-until="2026-12-27" hidden>12월 27일은 오후 2:30에 바로 시작합니다.<br>조금 일찍 와 주세요</p>
