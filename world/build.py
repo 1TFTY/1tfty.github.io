@@ -90,4 +90,5 @@ for row in T:
     if row[0] not in used:print('쓰이지 않는 번역:',row[0]);bad=1
 if not bad:
     for f,x in made.items():os.makedirs(os.path.dirname(f),exist_ok=True);open(f,'w',encoding='utf-8').write(x)
+    bad=os.system('node world/events.js')and 1
 sys.exit(bad)

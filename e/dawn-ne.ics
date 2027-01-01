@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//1TFTY//homepage//KO
+BEGIN:VEVENT
+UID:dawn-2027-01-18@1tfty.com
+DTSTAMP:20270101T000000Z
+DTSTART:20270117T210000Z
+DTEND:20270117T220000Z
+RRULE:FREQ=DAILY;COUNT=5
+SUMMARY:विशेष बिहानी प्रार्थना 
+ सभा
+LOCATION:온세계교회 본관 지하 1층 주쉼\, 인천광역시 부
+ 평구 부흥로 422-10
+DESCRIPTION:जुसिम (युवा कोठा)\, मुख्य
+  भवन\, भूमिगत तला B1\nआराधनापछ
+ ि लाउन्जमा बिहानको खाना दि
+ इन्छ\n\nhttps://www.1tfty.com/e/dawn-ne
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//1TFTY//homepage//KO
+BEGIN:VEVENT
+UID:gather-2027-01-10@1tfty.com
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:All-Community Gathering: The Village Theft
+DESCRIPTION:Small groups (mokjang) are announced and make their group pro
+ files\n\nhttps://www.1tfty.com/e/gather-en
+END:VEVENT
+END:VCALENDAR

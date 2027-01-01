@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//1TFTY//homepage//KO
+BEGIN:VEVENT
+UID:evening-2027-01-04@1tfty.com
+DTSTAMP:20270101T000000Z
+DTSTART:20270104T110000Z
+DTEND:20270104T120000Z
+RRULE:FREQ=DAILY;COUNT=5
+SUMMARY:New Year Evening Prayer
+LOCATION:온세계교회 신관 본당\, 인천광역시 부평구 부흥
+ 로 422-10
+DESCRIPTION:Main Sanctuary\, New Building\nOn Friday the 8th\, the young 
+ adult groups sing as one choir\n\nhttps://www.1tfty.com/e/evening-en
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//1TFTY//homepage//KO
+BEGIN:VEVENT
+UID:dawn-2027-01-18@1tfty.com
+DTSTAMP:20270101T000000Z
+DTSTART:20270117T210000Z
+DTEND:20270117T220000Z
+RRULE:FREQ=DAILY;COUNT=5
+SUMMARY:Special Dawn Prayer Week
+LOCATION:온세계교회 본관 지하 1층 주쉼\, 인천광역시 부
+ 평구 부흥로 422-10
+DESCRIPTION:Jushim (youth room)\, Main Building\, B1\nBreakfast is provid
+ ed in the lounge after worship\n\nhttps://www.1tfty.com/e/dawn-en
+END:VEVENT
+END:VCALENDAR

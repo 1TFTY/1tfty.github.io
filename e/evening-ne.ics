@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//1TFTY//homepage//KO
+BEGIN:VEVENT
+UID:evening-2027-01-04@1tfty.com
+DTSTAMP:20270101T000000Z
+DTSTART:20270104T110000Z
+DTEND:20270104T120000Z
+RRULE:FREQ=DAILY;COUNT=5
+SUMMARY:नयाँ वर्षको साँझको प्रा
+ र्थना सभा
+LOCATION:온세계교회 신관 본당\, 인천광역시 부평구 부흥
+ 로 422-10
+DESCRIPTION:नयाँ भवन\, मुख्य हल\nशुक्
+ रबार\, जनवरी ८ मा युवा समूहह
+ रू मिलेर एउटै क्वायरमा गाउ
+ नेछन्\n\nhttps://www.1tfty.com/e/evening-ne
+END:VEVENT
+END:VCALENDAR

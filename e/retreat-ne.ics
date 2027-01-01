@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//1TFTY//homepage//KO
+BEGIN:VEVENT
+UID:retreat-2027-02-12@1tfty.com
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270214
+SUMMARY:जाडो रिट्रिट २०२७: CLOSER
+LOCATION:강화도 이삭의 우물교회
+DESCRIPTION:इसहाकको इनार चर्च (이삭의 
+ 우물교회)\, काङ्ह्वादो टापु\n\nhttps://w
+ ww.1tfty.com/e/retreat-ne
+END:VEVENT
+END:VCALENDAR

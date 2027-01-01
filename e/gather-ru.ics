@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//1TFTY//homepage//KO
+BEGIN:VEVENT
+UID:gather-2027-01-10@1tfty.com
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Общая встреча: «Кража в деревне»
+DESCRIPTION:Объявим малые группы («мокчан») и 
+ составим их профили\n\nhttps://www.1tfty.com/e/gather-r
+ u
+END:VEVENT
+END:VCALENDAR
