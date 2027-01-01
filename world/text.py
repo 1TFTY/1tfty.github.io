@@ -256,4 +256,6 @@ T+=[
 ('토스가 열리지 않으면 계좌번호를 복사해 보내 주세요.','If Toss does not open, please copy the account number.','Если Toss не открывается, скопируйте номер счёта.','Toss नखुलेमा खाता नम्बर कपी गर्नुहोस्।'),
 ('복사했습니다. 은행 앱에 붙여 넣어 주세요.','Copied. Paste it into your banking app.','Скопировано. Вставьте номер в приложение банка.','कपी भयो। आफ्नो बैंक एपमा पेस्ट गर्नुहोस्।'),
 ('번호를 길게 눌러 복사해 주세요.','Press and hold the number to copy it.','Нажмите и удерживайте номер, чтобы скопировать.','कपी गर्न नम्बरलाई थिचिराख्नुहोस्।'),
+('인천대교, 사진 Dogtra_Nick','Incheon Bridge, photo by Dogtra_Nick','Мост Инчхон, фото: Dogtra_Nick','इन्छन पुल, फोटो: Dogtra_Nick'),
+('CC BY 2.0, 흑백으로 바꿈','CC BY 2.0, converted to black and white','CC BY 2.0, переведено в ч/б','CC BY 2.0, श्यामश्वेत बनाइएको'),
 ]
