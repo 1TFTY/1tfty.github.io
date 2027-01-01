@@ -1,8 +1,8 @@
-# 한국어 홈페이지(index.html)를 그대로 옮겨 en·ru·ne 페이지를 만듭니다.
-# index.html을 고친 뒤 실행하세요: python3 world/build.py  (번역이 빠진 글이 있으면 알려 주고 멈춥니다)
+# 한국어 홈페이지(index.html)를 그대로 옮겨 en·ru·ne 페이지를 만들고, world/give.html로 네 언어 헌금 페이지(give/)도 만듭니다.
+# index.html이나 world/give.html을 고친 뒤 실행하세요: python3 world/build.py  (번역이 빠진 글이 있으면 알려 주고 멈춥니다)
 import re,os,sys
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'));sys.path.insert(0,'world');sys.dont_write_bytecode=True
-from text import HEAD,NOTE,TAXI,T
+from text import HEAD,GIVE,NOTE,TAXI,T
 H=re.compile('[가-힣]')
 src=open('index.html',encoding='utf-8').read()
 css=re.search(r'<style>.*?</style>',src,re.S)[0][7:-8];body=src[src.index('<body>'):]
@@ -26,20 +26,37 @@ body=re.sub(r'(src|href)="(img/|word/|popup\.js)',r'\1="../\2',body)
 body=body.replace('<span style="white-space:nowrap">','<span>')
 def once(s,a,b):
     assert s.count(a)==1,(s.count(a),a);return s.replace(a,b)
-bad=0
-for i,l in enumerate(['en','ru','ne'],1):
-    b=body;keep=[]
+# 헌금 페이지: 윗줄·메뉴·맨 아래쪽과 그 동작은 홈페이지 것을 그대로 쓰고, 가운데만 world/give.html로 바꿉니다.
+give=open('world/give.html',encoding='utf-8').read()
+gcss,gmain,gjs=re.search(r'<style>\n(.*?)</style>\n(<main.*?</main>)\n(<script>.*?</script>)',give,re.S).groups()
+a=src.rindex('<script>{\n');shared=src[a:src.index("new IntersectionObserver(([x])=>document.querySelector('header')",a)]+'}</script>'
+def outer(x):return re.sub(r'<a href="#',r'<a href="HOME#',x.replace('<a href="#top"','<a href="HOME"'))
+gbody=outer(src[src.index('<body>'):src.index('<main')]).replace('<header class="clear">','<header>')+gmain+outer(src[src.index('</main>')+7:a])+shared+gjs+re.search(r'<script src="popup.*',src,re.S)[0]
+gbody=re.sub(r'(?m)^//.*\n','',re.sub(r'<!--.*?-->','',gbody,flags=re.S))
+gbody=re.sub(r'(src|href)="(img/|word/|popup\.js)',r'\1="/\2',gbody).replace('href="give/"','href="HOMEgive/"')
+bad=0;used=set()
+LANGS=r'<summary aria-label="Language.*?</details>|<div class="fl">.*?</div>'
+def translate(b,i,l,keep):
     def hold(x):keep.append(x);return f'\0{len(keep)-1}\0'
-    b=re.sub(r'<summary aria-label="Language.*?</details>|<div class="fl">.*?</div>',lambda m:hold(m[0].replace(' aria-current="page"','').replace('href="./"','href="../"').replace('href="./','href="../').replace(f'lang="{l}"',f'lang="{l}" aria-current="page"')),b,flags=re.S)
+    b=re.sub(LANGS,lambda m:hold(m[0]),b,flags=re.S)
     for row in sorted(T,key=lambda r:-len(r[0])):
         b,n=re.subn(r'''(?<=[>"'])'''+re.escape(row[0])+r'''(?=[<"'])''',lambda m:hold(row[i]),b)
-        if not n and i==1:print('쓰이지 않는 번역:',row[0]);bad=1
-    for m in re.finditer(r'[^<>"\n]*[가-힣][^<>"\n]*',b):print(l,'번역 없음:',m[0][:80]);bad=1
+        if n:used.add(row[0])
+    for m in re.finditer(r'[^<>"\n]*[가-힣][^<>"\n]*',b):
+        global bad;print(l,'번역 없음:',m[0][:80]);bad=1
+    return b
+def restore(b,keep):
+    while '\0' in b:b=re.sub('\0(\\d+)\0',lambda m:keep[int(m[1])],b)
+    return b
+made={}
+for i,l in enumerate(['en','ru','ne'],1):
+    keep=[];b=re.sub(LANGS,lambda m:m[0].replace(' aria-current="page"','').replace('href="./"','href="../"').replace('href="./','href="../').replace(f'lang="{l}"',f'lang="{l}" aria-current="page"'),body,flags=re.S)
+    b=translate(b,i,l,keep)
     b=once(b,'</ol>\n<div class="btns"><a class="btn" href="https://youtube.com/@1tfty">',f'</ol>\n<p class="note">{NOTE[l]}</p>\n<div class="btns"><a class="btn" href="https://youtube.com/@1tfty">')
     x=TAXI[l];b=once(b,'<div class="map">',f'<div class="taxi">{x[0]}<b lang="ko" id="ka">인천광역시 부평구 부흥로 422-10<br>온세계교회 본관 2층 은혜홀</b><button class="btn" id="ca" type="button">{x[1]}</button></div>\n<div class="map">')
     b=once(b,'&amp;hl=ko&amp;',f'&amp;hl={l}&amp;')
     b=once(b,'<script src="../popup.js',"<script>document.getElementById('ca').onclick=async e=>{const b=e.currentTarget,o=b.textContent;try{await navigator.clipboard.writeText('인천광역시 부평구 부흥로 422-10');b.textContent='"+x[2]+"';setTimeout(()=>b.textContent=o,2000)}catch{getSelection().selectAllChildren(document.getElementById('ka'))}}</script>\n<script src=\"../popup.js")
-    while '\0' in b:b=re.sub('\0(\\d+)\0',lambda m:keep[int(m[1])],b)
+    b=restore(b,keep)
     t,d,w,loc=HEAD[l];u=f'https://www.1tfty.com/{l}/'
     alt=''.join(f'<link rel="alternate" hreflang="{k}" href="https://www.1tfty.com/{p}">' for k,p in [('ko',''),('en','en/'),('ru','ru/'),('ne','ne/')])
     out=f'''<!DOCTYPE html>
@@ -51,5 +68,26 @@ for i,l in enumerate(['en','ru','ne'],1):
 <meta name="theme-color" content="#2b2b2b"><link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
 <script>try{{if(localStorage.getItem('1tfty-theme')==='light')document.documentElement.dataset.theme='light'}}catch{{}}</script>
 <style>{css}{EXTRA}</style></head>{b}'''
-    if not bad:open(l+'/index.html','w',encoding='utf-8').write(out)
+    made[l+'/index.html']=out
+PRE={'ko':'','en':'en/','ru':'ru/','ne':'ne/'}
+for i,(l,p) in enumerate(PRE.items()):
+    keep=[];x=gbody.replace('HOME','/'+p)
+    x=re.sub(LANGS,lambda m:re.sub(r'href="\./([^"]*)"',r'href="/\1give/"',m[0].replace(' aria-current="page"','')).replace(f'lang="{l}"',f'lang="{l}" aria-current="page"'),x,flags=re.S)
+    if i:x=restore(translate(x,i,l,keep),keep)
+    t,d=GIVE[l];u=f'https://www.1tfty.com/{p}give/';c=css+(EXTRA if i else '')+gcss
+    alt=''.join(f'<link rel="alternate" hreflang="{k}" href="https://www.1tfty.com/{q}give/">' for k,q in PRE.items())
+    made[p+'give/index.html']=f'''<!DOCTYPE html>
+<!-- world/build.py가 만든 파일입니다. 직접 고치지 말고 world/give.html, index.html, world/text.py를 고친 뒤 다시 만드세요. -->
+<html lang="{l}"><head><meta charset="utf-8"><script>if(location.protocol==='http:'&&/(^|\\.)1tfty\\.com$/.test(location.hostname))location.replace('https://www.1tfty.com'+location.pathname+location.search+location.hash)</script>
+<title>{t}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{d}">
+<meta property="og:type" content="website"><meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{u}"><meta property="og:image" content="https://www.1tfty.com/img/hall.jpg">
+<link rel="canonical" href="{u}">{alt}
+<meta name="theme-color" content="#2b2b2b"><link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+<script>try{{if(localStorage.getItem('1tfty-theme')==='light')document.documentElement.dataset.theme='light'}}catch{{}}</script>
+<style>{c.replace('url(../','url(/')}</style></head>{x}'''
+for row in T:
+    if row[0] not in used:print('쓰이지 않는 번역:',row[0]);bad=1
+if not bad:
+    for f,x in made.items():os.makedirs(os.path.dirname(f),exist_ok=True);open(f,'w',encoding='utf-8').write(x)
 sys.exit(bad)

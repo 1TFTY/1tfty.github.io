@@ -138,8 +138,7 @@ dl div{display:flex;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
 .way{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 64px;margin-top:44px}
 .way h3{display:flex;align-items:center;gap:12px}.way svg{width:28px;height:28px;color:var(--gold);flex:none}
 .way dl{margin-top:12px}.way dd{line-height:1.6}.way small{display:block;font-size:14px;font-weight:400;color:var(--soft);margin-top:4px}.way small b{color:var(--gold)}
-.way dd small{color:var(--soft)}.acct{margin:22px 0 24px;color:var(--soft);line-height:1.6}.acct b{display:block;color:var(--ink);font-size:clamp(26px,3.400vw,34px);letter-spacing:.01em;margin:4px 0;user-select:all;-webkit-user-select:all}
-#cp{cursor:pointer;background:none;color:var(--ink);font-family:inherit}#cp:hover{background:var(--ink);color:var(--bg)}#cpm{min-height:28px;margin-top:12px;font-size:15px;color:var(--gold)}
+.way dd small{color:var(--soft)}
 @media(max-width:760px){.way{grid-template-columns:minmax(0,1fr);gap:48px}}
 .new{background:#c9ab6a;color:#1f1f1f;font-weight:400}.new .lead{color:#2a2417;margin-top:18px}
 .new .btn{border-color:#1f1f1f}.new .btn:hover,.new .btn.on{background:#1f1f1f;color:#fff;border-color:#1f1f1f}
@@ -149,11 +148,6 @@ footer nav .ic{width:40px;height:40px;margin:0;border-radius:10px}
 .ic{width:24px;height:24px;flex:none;border-radius:6px}
 .btn,.grid p a{gap:10px}.grid p .ic{width:24px;height:24px;margin:0;border:0;aspect-ratio:auto}
 #menu details a:has(.ic){justify-content:flex-start;gap:10px}#menu nav+div,#menu div:has(>a>.ic){display:flex;flex-wrap:wrap;gap:12px}#menu div:has(>a>.ic) a{width:52px;height:52px;min-height:0;padding:0;display:grid;place-items:center;border:0}#menu div:has(>a>.ic) .ic{width:44px;height:44px;border-radius:11px}
-#give>summary h3{color:var(--or)}
-.tithe{padding:28px 0 4px}.tithe .big{font-weight:600;font-size:clamp(32px,5vw,52px);line-height:1.3;letter-spacing:-.03em}.tithe .say{margin-top:16px;color:var(--soft);font-size:clamp(17px,1.8vw,20px)}.tithe b{color:var(--gold)}
-#give .way{margin-top:40px}.pay{display:flex;flex-wrap:wrap;gap:12px}#ts{display:none}@media(hover:none) and (pointer:coarse){#ts{display:inline-flex}}#give #cp{background:var(--ink);color:var(--bg)}#give #cp:hover{background:var(--gold);border-color:var(--gold)}.acct .nm{user-select:auto;-webkit-user-select:auto}
-#give .fold{margin-top:20px;border:0}#give .fold>.btn{min-height:48px;padding:0 26px;justify-content:center}#give .fold .lead{margin-top:24px}#give .fold dl{max-width:620px;margin-top:8px}#give dd small{display:block;font-size:14px;font-weight:400;color:var(--soft);margin-top:4px}#give .thx{margin-top:36px;font-size:15px}
-@media(max-width:760px){#give .way{gap:16px}}
 /* 눌러서 펼치는 칸 */
 summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
 .fold{margin-top:32px}.fold>.btn{width:fit-content}.mid+.fold>.btn{margin-inline:auto;display:flex}.fold>.btn::after,.acc summary::after{content:"";width:8px;height:8px;margin:-4px 0 0 2px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s;flex:none}
@@ -162,7 +156,7 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}.chips li{display:grid;align-content:center;justify-items:center;text-align:center;min-height:68px;padding:8px 6px;border:1px solid #5a5a5a;border-radius:12px;font-weight:600;font-size:15px;line-height:1.45}@media(min-width:700px){.chips.four{grid-template-columns:repeat(4,minmax(0,1fr))}}.ld{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px}.ld small{font-size:15px;font-weight:600;color:var(--gold)}.chips small{font-weight:400;font-size:14px;color:var(--gold)}
 .fold+.btns{margin-top:12px}
 .map{margin-top:28px;aspect-ratio:4/3;max-height:440px;width:100%;border-radius:12px;overflow:hidden;background:#333}.map iframe{display:block;width:100%;height:100%;border:0}.map+.btns{margin-top:16px}.btns+.fold,#way .fold{margin-top:12px}#more h2{text-align:center}
-.acc{margin-top:28px;border-top:1px solid var(--line)}.acc details{border-bottom:1px solid var(--line)}.acc summary{display:flex;align-items:center;justify-content:space-between;min-height:72px;padding-right:8px}.acc h3{font-size:clamp(18px,2vw,22px)}.acc summary:hover{opacity:.8}
+.acc{margin-top:28px;border-top:1px solid var(--line)}.acc details{border-bottom:1px solid var(--line)}.acc summary{display:flex;align-items:center;justify-content:space-between;min-height:72px;padding-right:8px}.acc h3{font-size:clamp(18px,2vw,22px)}.acc summary:hover{opacity:.8}.acc .go{display:flex;align-items:center;justify-content:space-between;min-height:72px;padding-right:8px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--or)}.acc .go::after{content:"";width:8px;height:8px;margin-right:2px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(-45deg);flex:none}.acc .go:hover{opacity:.8}
 .acc .body{padding:4px 0 44px}.acc .body h3{font-size:18px}.acc .vals{margin-top:0;border-top:0}.acc .vals li:last-child{border-bottom:0;padding-bottom:0}.acc .org{margin-top:32px}
 /* 팝업: 화면을 가리지 않는 작은 카드 (휴대폰은 아래, PC는 오른쪽 아래) */
 .pop{position:fixed;z-index:12;inset:auto 12px 12px;width:auto;max-width:420px;max-height:calc(100dvh - 88px);margin:0 auto;padding:0;border:1px solid var(--pe);border-radius:18px;background:var(--pb);color:var(--ink);font-weight:300;overflow:hidden;box-shadow:0 16px 50px var(--ps)}
@@ -201,7 +195,7 @@ footer small{color:var(--mute);font-size:14px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="igg" cx=".28" cy="1.05" r="1.15"><stop offset="0" stop-color="#fd5"/><stop offset=".25" stop-color="#ff7a3d"/><stop offset=".5" stop-color="#e4337a"/><stop offset=".78" stop-color="#b03ac0"/><stop offset="1" stop-color="#5b51d8"/></radialGradient></defs><symbol id="ig" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="url(#igg)"/><rect x="4.7" y="4.7" width="14.6" height="14.6" rx="4.4" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="16.3" cy="7.7" r="1.05" fill="#fff"/></symbol></svg>
 <header class="clear"><a href="#top"><img src="img/logo-white.png" alt="">1TFTY</a>
-<nav class="tn" aria-label="주요 메뉴"><a href="#about">함대 소개</a><a href="#sunday">예배</a><a href="#coming" data-coming hidden>다가오는 일정</a><a href="#life">공동체</a><a href="#new">새가족</a><a href="#give">헌금</a></nav>
+<nav class="tn" aria-label="주요 메뉴"><a href="#about">함대 소개</a><a href="#sunday">예배</a><a href="#coming" data-coming hidden>다가오는 일정</a><a href="#life">공동체</a><a href="#new">새가족</a><a href="give/">헌금</a></nav>
 <nav class="quick" aria-label="빠른 메뉴"><a class="nf" href="#join"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path stroke-linecap="round" d="M3 20.500c0-3.900 3.100-6.500 7-6.500s7 2.600 7 6.500M19 7v6M16 10h6"/></svg><span>새가족 안내</span></a></nav>
 <div class="soc"><details class="gl"><summary aria-label="Language 언어 선택" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.600 2.500 3.900 5.500 3.900 9s-1.300 6.500-3.900 9c-2.600-2.500-3.900-5.500-3.900-9S9.400 5.500 12 3z"/></svg></summary><div><a href="./" lang="ko" aria-current="page">한국어</a><a href="./en/" lang="en">English</a><a href="./ru/" lang="ru">Русский</a><a href="./ne/" lang="ne">नेपाली</a></div></details><a href="https://www.instagram.com/1tfty" aria-label="인스타그램" title="인스타그램"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff" stroke="none"/></svg></a><a href="https://youtube.com/@1tfty" aria-label="유튜브" title="유튜브"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5"/><path d="M10 9v6l5.2-3z" fill="#fff" stroke="none"/></svg></a><button id="th" type="button"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path stroke-linecap="round" d="M12 2.5v2M12 19.5v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linejoin="round" d="M20 14.200A8.200 8.200 0 0 1 9.800 4a8.200 8.200 0 1 0 10.200 10.200z"/></svg></button></div><button id="mb" aria-label="메뉴" aria-expanded="false" aria-controls="menu">메뉴 <i></i></button></header>
 <div id="shade"></div>
@@ -211,7 +205,7 @@ footer small{color:var(--mute);font-size:14px}
 <a href="#sermon">예배 영상</a>
 <details><summary>공동체</summary><a href="#life">함께하는 삶</a><a href="#teams">사역팀</a><a href="https://sanghyun2612-ux.github.io/devotional/"><img class="ic" src="img/app.png" alt="">1TFTY 묵상 앱</a><a href="word/">🎁 2027 말씀뽑기</a></details>
 <details><summary>새가족</summary><a href="#new">처음 오셨나요?</a><a href="#join">새가족 등록 절차</a><a href="https://pf.kakao.com/_Ylyxaxj"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#fee500"/><path d="M12 5.2c-4.3 0-7.8 2.7-7.8 6.1 0 2.2 1.5 4.1 3.7 5.2l-.8 2.9c-.1.3.2.5.5.3l3.4-2.3 1 .1c4.3 0 7.8-2.8 7.8-6.2S16.3 5.2 12 5.2z" fill="#191600"/></svg>카카오톡 채널 추가</a></details>
-<a href="#give">온라인 헌금</a>
+<a href="give/">온라인 헌금</a>
 <div><a href="https://pf.kakao.com/_Ylyxaxj" aria-label="새가족 카카오톡 채널" title="새가족 카카오톡 채널"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#fee500"/><path d="M12 5.2c-4.3 0-7.8 2.7-7.8 6.1 0 2.2 1.5 4.1 3.7 5.2l-.8 2.9c-.1.3.2.5.5.3l3.4-2.3 1 .1c4.3 0 7.8-2.8 7.8-6.2S16.3 5.2 12 5.2z" fill="#191600"/></svg></a><a href="https://sanghyun2612-ux.github.io/devotional/" aria-label="묵상 앱" title="묵상 앱"><img class="ic" src="img/app.png" alt=""></a><a href="https://youtube.com/@1tfty" aria-label="유튜브" title="유튜브"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#fff"/><rect x="3.4" y="5.9" width="17.2" height="12.2" rx="3.4" fill="#f00"/><path d="M10.2 9.3v5.4l4.7-2.7z" fill="#fff"/></svg></a><a href="https://www.instagram.com/1tfty" aria-label="인스타그램" title="인스타그램"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ig"/></svg></a></div>
 </nav>
 <main id="top">
@@ -320,23 +314,11 @@ footer small{color:var(--mute);font-size:14px}
 <!-- 채울 자리: 교회 비전, 담임목사님 소개 --></div>
 <dl><div><dt>예배</dt><dd>주일 오후 2:50</dd></div><div><dt>장소</dt><dd>본관 2층 은혜홀<br>인천광역시 부평구 부흥로 422-10</dd></div></dl></div>
 </div></details>
-<details id="give"><summary><h3>온라인 헌금</h3></summary><div class="body">
-<div class="tithe"><p class="big">하나님께로부터,<br>하나님께로</p>
-<p class="say"><b>십일조</b>, 하나님이 먼저라는 나의 고백</p></div>
-<div class="way">
-<div><h3>보내실 곳</h3><p class="acct">기업은행<b>2010-111-001</b>예금주 온세계교회</p>
-<div class="pay"><button class="btn on" id="cp">계좌번호 복사</button><a class="btn" id="ts" href="supertoss://send?bank=%EA%B8%B0%EC%97%85%EC%9D%80%ED%96%89&amp;accountNo=2010111001&amp;origin=qr">토스로 보내기</a></div><p id="cpm" role="status"></p></div>
-<div><h3>보내는 분 이름 적는 법</h3><p class="acct">십일조<b class="nm">십+자기이름</b>예: 십홍길동</p></div>
-</div>
-<details class="fold"><summary class="btn"><span>다른 헌금 드리기</span><span>다른 헌금 접기</span></summary>
-<p class="lead">계좌번호는 같습니다. 보내는 분 이름만 아래처럼 적어 주세요.</p>
-<dl><div><dt>감사헌금</dt><dd>감+자기이름<small>예: 감홍길동</small></dd></div><div><dt>건축헌금</dt><dd>건+자기이름<small>예: 건홍길동</small></dd></div><div><dt>구제헌금</dt><dd>구+자기이름<small>예: 구홍길동</small></dd></div><div><dt>선교헌금</dt><dd>선+자기이름<small>예: 선홍길동</small></dd></div><div><dt>장학헌금</dt><dd>장+자기이름<small>예: 장홍길동</small></dd></div></dl></details>
-<p class="lead thx">여러분이 보내주신 소중한 헌금은 하나님 나라의 확장을 위해 귀하게 쓰입니다.</p>
-</div></details>
+<a class="go" id="give" href="give/"><h3>온라인 헌금</h3></a>
 </div></div></section>
 </main>
 <footer class="f2"><div class="in"><div class="fh"><div><img src="img/logo-white.png" alt="1TFTY 로고"><p>하나님께 가까이,<br>사람에게 가까이</p></div><details><summary>함대 소개</summary><a href="#about">1청년함대는</a><a href="#closer">2027 표어</a><a href="#values">다섯 가지 핵심 가치</a><a href="#people">섬기는 사람들</a><a href="#church">온세계교회</a></details>
-<details><summary>예배</summary><a href="#sunday">예배 시간과 장소</a><a href="#coming" data-coming hidden>다가오는 일정</a><a href="#way">오시는 길 · 주차</a><a href="#sermon">예배 영상</a><a href="#give">온라인 헌금</a></details>
+<details><summary>예배</summary><a href="#sunday">예배 시간과 장소</a><a href="#coming" data-coming hidden>다가오는 일정</a><a href="#way">오시는 길 · 주차</a><a href="#sermon">예배 영상</a><a href="give/">온라인 헌금</a></details>
 <details><summary>공동체</summary><a href="#life">함께하는 삶</a><a href="#teams">사역팀</a><a href="https://sanghyun2612-ux.github.io/devotional/">묵상 앱</a><a href="word/">2027 말씀뽑기</a></details>
 <details><summary>새가족</summary><a href="#new">처음 오셨나요?</a><a href="#join">새가족 등록 절차</a><a href="https://pf.kakao.com/_Ylyxaxj">카카오톡 채널</a></details></div><div class="fb"><p>주일 오후 2:50 · 본관 2층 은혜홀<br>인천광역시 부평구 부흥로 422-10</p><nav aria-label="바로가기"><a href="https://pf.kakao.com/_Ylyxaxj" aria-label="새가족 카카오톡 채널" title="새가족 카카오톡 채널"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#fee500"/><path d="M12 5.2c-4.3 0-7.8 2.7-7.8 6.1 0 2.2 1.5 4.1 3.7 5.2l-.8 2.9c-.1.3.2.5.5.3l3.4-2.3 1 .1c4.3 0 7.8-2.8 7.8-6.2S16.3 5.2 12 5.2z" fill="#191600"/></svg></a><a href="https://youtube.com/@1tfty" aria-label="유튜브" title="유튜브"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#fff"/><rect x="3.4" y="5.9" width="17.2" height="12.2" rx="3.4" fill="#f00"/><path d="M10.2 9.3v5.4l4.7-2.7z" fill="#fff"/></svg></a><a href="https://www.instagram.com/1tfty" aria-label="인스타그램" title="인스타그램"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ig"/></svg></a><a href="https://sanghyun2612-ux.github.io/devotional/" aria-label="묵상 앱" title="묵상 앱"><img class="ic" src="img/app.png" alt=""></a></nav></div><div class="fc"><small>© <span id="yr">2027</span> 1TFTY. All Rights Reserved.</small><div class="fl"><a href="./" lang="ko" aria-current="page">한국어</a><a href="./en/" lang="en">English</a><a href="./ru/" lang="ru">Русский</a><a href="./ne/" lang="ne">नेपाली</a></div></div></div></footer>
 <script>{
@@ -362,13 +344,8 @@ document.querySelectorAll('main summary').forEach(m=>{m.parentElement.addEventLi
 // 맨 윗줄: 대문 위에서는 투명하게, 내려가면 어두운 바탕
 document.addEventListener('click',e=>{const g=document.querySelector('.gl');if(g.open&&!g.contains(e.target))g.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.gl').open=false});
 new IntersectionObserver(([x])=>document.querySelector('header').classList.toggle('clear',x.isIntersecting),{rootMargin:'-65px 0px 0px'}).observe(document.querySelector('.hero'));
-// 토스로 보내기: 휴대폰에서만 보입니다. 계좌가 채워진 송금 화면이 열립니다.
-{const t=document.getElementById('ts'),m=document.getElementById('cpm');
-if(/Android/i.test(navigator.userAgent))t.href=t.getAttribute('href').replace('supertoss://','intent://')+'#Intent;scheme=supertoss;package=viva.republica.toss;end';
-t.onclick=()=>{m.textContent='토스에서 보내는 분 이름을 ‘십홍길동’처럼 바꿔 주세요.';setTimeout(()=>{if(!document.hidden)m.textContent='토스가 열리지 않으면 계좌번호를 복사해 보내 주세요.'},2500)}}
-document.getElementById('cp').onclick=async()=>{const m=document.getElementById('cpm');
-  try{await navigator.clipboard.writeText('2010-111-001');m.textContent='복사했습니다. 은행 앱에 붙여 넣어 주세요.'}
-  catch(e){getSelection().selectAllChildren(document.querySelector('.acct b'));m.textContent='번호를 길게 눌러 복사해 주세요.'}};
+// 예전 헌금 주소(#give)로 들어오면 헌금 페이지로 보냅니다.
+if(location.hash==='#give')location.replace('give/');
 // 배경 영상: 화면에 보일 때만 재생하고, 직접 멈추면 그대로 둡니다.
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.querySelectorAll('section>video').forEach(v=>{
@@ -378,4 +355,4 @@ document.querySelectorAll('section>video').forEach(v=>{
   b.onclick=()=>{off=!v.paused;off?v.pause():v.play().catch(lab)};
   new IntersectionObserver(([x])=>{if(x.isIntersecting){if(!off)v.play().catch(lab)}else v.pause()},{rootMargin:'100px'}).observe(v);
 });
-}</script><script src="popup.js?18"></script></body></html>
+}</script><script src="popup.js?19"></script></body></html>

@@ -92,6 +92,6 @@ const coming=FIXED.filter(p=>p.card&&today<=p.end);cards(coming);
   await Promise.all(added.map(async p=>{if(p.img){const d=(await get('popup_'+p.id).catch(()=>({}))).data;if(/^data:image\//.test(d||''))p.image=d}}));
   if(added.length)cards([...coming,...added]);
   const show=[...FIXED.filter(p=>(!p.start||p.start<=today)&&(!p.end||today<=p.end)),...added].filter(p=>p.title||p.image);
-  if(show.length&&!hidden()&&!location.hash&&!document.documentElement.classList.contains('open'))open(show);
+  if(show.length&&document.querySelector('.hero')&&!hidden()&&!location.hash&&!document.documentElement.classList.contains('open'))open(show);
 })().catch(()=>{});
 }
