@@ -64,13 +64,13 @@ header img{width:52px;filter:var(--logo)}[data-theme=light]:not(.open) header{ba
 #mb i::before{top:0}#mb i::after{top:7px}
 #mb[aria-expanded=true] i::before{top:4px;transform:rotate(45deg)}#mb[aria-expanded=true] i::after{top:4px;transform:rotate(-45deg)}
 #shade{position:fixed;inset:0;z-index:14;background:#000a;opacity:0;pointer-events:none;transition:opacity .3s}
-#menu{position:fixed;z-index:15;top:var(--top);right:0;bottom:0;width:min(87vw,440px);background:var(--bg);padding:20px 28px 32px;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .3s,visibility 0s .3s;display:flex;flex-direction:column}
+#menu{position:fixed;z-index:15;top:var(--top);right:0;bottom:0;width:min(87vw,440px);background:color-mix(in srgb,var(--bg) 74%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);padding:20px 28px 32px;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .3s,visibility 0s .3s;display:flex;flex-direction:column}
 .open #menu{transform:none;visibility:visible;transition:transform .3s}.open #shade{opacity:1;pointer-events:auto}.open{overflow:hidden}
 #menu a,#menu summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;list-style:none}
 #menu summary::-webkit-details-marker{display:none}
 #menu summary::after{content:"";width:9px;height:9px;margin-right:6px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .2s}
 #menu [open] summary::after{transform:rotate(225deg)}
-#menu details a{min-height:46px;padding-left:18px;background:var(--sub);font-weight:400;font-size:15px;color:var(--soft)}
+#menu details a{min-height:46px;padding-left:18px;background:color-mix(in srgb,var(--sub) 60%,transparent);font-weight:400;font-size:15px;color:var(--soft)}
 #menu>a,#menu summary{min-height:58px;border-bottom:1px solid var(--line)}#menu [open]{padding-bottom:10px;border-bottom:1px solid var(--line)}#menu [open] summary{border:0}
 #menu div{margin-top:auto;padding-top:28px;display:grid;grid-template-columns:1fr 1fr}
 #menu div a{font-weight:400;font-size:15px;min-height:44px}
