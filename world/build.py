@@ -29,9 +29,9 @@ def once(s,a,b):
 # 헌금 페이지: 윗줄·메뉴·맨 아래쪽과 그 동작은 홈페이지 것을 그대로 쓰고, 가운데만 world/give.html로 바꿉니다.
 give=open('world/give.html',encoding='utf-8').read()
 gcss,gmain,gjs=re.search(r'<style>\n(.*?)</style>\n(<main.*?</main>)\n(<script>.*?</script>)',give,re.S).groups()
-a=src.rindex('<script>{\n');shared=src[a:src.index("new IntersectionObserver(([x])=>document.querySelector('header')",a)]+'}</script>'
+a=src.rindex('<script>{\n');shared=src[a:src.index("if(location.hash==='#give')",a)]+'}</script>'
 def outer(x):return re.sub(r'<a href="#',r'<a href="HOME#',x.replace('<a href="#top"','<a href="HOME"'))
-gbody=outer(src[src.index('<body>'):src.index('<main')]).replace('<header class="clear">','<header>')+gmain+outer(src[src.index('</main>')+7:a])+shared+gjs+re.search(r'<script src="popup.*',src,re.S)[0]
+gbody=outer(src[src.index('<body>'):src.index('<main')])+gmain+outer(src[src.index('</main>')+7:a])+shared+gjs+re.search(r'<script src="popup.*',src,re.S)[0]
 gbody=re.sub(r'(?m)^//.*\n','',re.sub(r'<!--.*?-->','',gbody,flags=re.S))
 gbody=re.sub(r'(src|href)="(img/|word/|popup\.js)',r'\1="/\2',gbody).replace('href="give/"','href="HOMEgive/"')
 bad=0;used=set()
