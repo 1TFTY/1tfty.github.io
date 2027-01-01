@@ -136,14 +136,14 @@ footer nav .ic{width:40px;height:40px;margin:0;border-radius:10px}
 #menu details a:has(.ic){justify-content:flex-start;gap:10px}#menu nav+div,#menu div:has(>a>.ic){display:flex;flex-wrap:wrap;gap:12px}#menu div:has(>a>.ic) a{width:52px;height:52px;min-height:0;padding:0;display:grid;place-items:center;border:0}#menu div:has(>a>.ic) .ic{width:44px;height:44px;border-radius:11px}
 
 summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
-.fold{margin-top:32px}.fold>.btn{width:fit-content}.mid+.fold>.btn{margin-inline:auto;display:flex}.fold>.btn::after,.acc summary::after{content:"";width:8px;height:8px;margin:-4px 0 0 2px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s;flex:none}
-.fold[open]>.btn::after,.acc [open]>summary::after{transform:rotate(225deg);margin-top:4px}
+.fold{margin-top:32px}.fold>.btn{width:fit-content}.mid+.fold>.btn{margin-inline:auto;display:flex}.fold>.btn::after{content:"";width:8px;height:8px;margin:-4px 0 0 2px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s;flex:none}
+.fold[open]>.btn::after{transform:rotate(225deg);margin-top:4px}
 .fold:not([open])>.btn span+span,.fold[open]>.btn span:first-child{display:none}.fold .steps{margin-top:32px}
 .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}.chips li{display:grid;align-content:center;justify-items:center;text-align:center;min-height:68px;padding:8px 6px;border:1px solid #5a5a5a;border-radius:12px;font-weight:600;font-size:15px;line-height:1.45}@media(min-width:700px){.chips.four{grid-template-columns:repeat(4,minmax(0,1fr))}}.ld{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px}.ld small{font-size:15px;font-weight:600;color:var(--gold)}.chips small{font-weight:400;font-size:14px;color:var(--gold)}
 .fold+.btns{margin-top:12px}
-.map{margin-top:28px;aspect-ratio:4/3;max-height:440px;width:100%;border-radius:12px;overflow:hidden;background:#333}.map iframe{display:block;width:100%;height:100%;border:0}.map+.btns{margin-top:16px}.btns+.fold,#way .fold{margin-top:12px}#more{padding-block:clamp(36px,4.5vw,64px)}.mo>summary{display:flex;align-items:center;justify-content:center;gap:16px;min-height:60px}.mo>summary:hover{opacity:.8}.mo>summary::after{content:"";width:11px;height:11px;margin-top:-6px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s;flex:none}.mo[open]>summary::after{transform:rotate(225deg);margin-top:6px}.mo[open]{padding-bottom:20px}#more:has(.mo:not([open])){display:none}
-.acc{margin-top:28px;border-top:1px solid var(--line)}.acc details{border-bottom:1px solid var(--line)}.acc summary{display:flex;align-items:center;justify-content:space-between;min-height:72px;padding-right:8px}.acc h3{font-size:clamp(17px,1.7vw,19px)}.acc summary:hover{opacity:.8}.acc .go{display:flex;align-items:center;justify-content:space-between;min-height:72px;padding-right:8px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--or)}.acc .go::after{content:"";width:8px;height:8px;margin-right:2px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(-45deg);flex:none}.acc .go:hover{opacity:.8}
-.acc .body{padding:4px 0 44px}.acc .body h3{font-size:17px}.acc .vals{margin-top:0;border-top:0}.acc .vals li:last-child{border-bottom:0;padding-bottom:0}.acc .org{margin-top:32px}
+.map{margin-top:28px;aspect-ratio:4/3;max-height:440px;width:100%;border-radius:12px;overflow:hidden;background:#333}.map iframe{display:block;width:100%;height:100%;border:0}.map+.btns{margin-top:16px}.btns+.fold,#way .fold{margin-top:12px}#more{padding-block:clamp(28px,3.5vw,52px)}#more:not(:has([open])),#more .acc>details:not([open]){display:none}
+.acc summary{display:flex;align-items:center;justify-content:space-between;min-height:64px}.acc h3{font-size:clamp(20px,2.2vw,26px)}.acc summary:hover{opacity:.8}.acc summary::after{content:"×";width:44px;margin-right:-12px;font:300 32px/1 Pretendard,sans-serif;text-align:center}
+.acc .body{padding:4px 0 12px}.acc .body h3{font-size:17px}.acc .vals{margin-top:0;border-top:0}.acc .vals li:last-child{border-bottom:0;padding-bottom:0}.acc .org{margin-top:32px}
 
 .pop{position:fixed;z-index:12;inset:auto 12px 12px;width:auto;max-width:420px;max-height:calc(100dvh - 88px);margin:0 auto;padding:0;border:1px solid var(--pe);border-radius:18px;background:var(--pb);color:var(--ink);font-weight:300;overflow:hidden;box-shadow:0 16px 50px var(--ps)}
 .pop[open]{display:flex;flex-direction:column;animation:pop .45s cubic-bezier(.2,.8,.2,1)}.pop [hidden]{display:none!important}
@@ -293,8 +293,7 @@ dt{width:8.6em;hyphens:auto}#way .lead span{display:block}@media(max-width:480px
 </div></details></div></section>
 
 
-<section id="more" class="up"><div class="in"><details class="mo"><summary><h2>Узнать больше</h2></summary>
-<div class="acc">
+<section id="more" class="up"><div class="in"><div class="acc">
 <details id="values"><summary><h3>Пять главных ценностей</h3></summary><div class="body">
 <ul class="vals">
 <li><i>1</i><div><h3>One</h3><p>Один Господь: служим только Богу <small>Мф. 6:24</small></p></div></li>
@@ -323,8 +322,7 @@ dt{width:8.6em;hyphens:auto}#way .lead span{display:block}@media(max-width:480px
 </div>
 <dl><div><dt>Богослужение</dt><dd>Воскресенье, 14:50</dd></div><div><dt>Место</dt><dd>Зал «Ынхе» (은혜홀), главное здание, 2-й этаж<br>422-10 Buheung-ro, Bupyeong-gu, Incheon</dd></div></dl></div>
 </div></details>
-<a class="go" id="give" href="give/"><h3>Онлайн-пожертвования</h3></a>
-</div></details></div></section>
+</div></div></section>
 </main>
 <footer class="f2"><div class="in"><div class="fh"><div><img src="../img/logo-white.png" alt="Логотип 1TFTY"><p>Ближе к Богу,<br>ближе к людям</p></div><details><summary>О нас</summary><a href="#about">Кто мы</a><a href="#closer">Тема 2027 года</a><a href="#values">Пять главных ценностей</a><a href="#people">Кто служит</a><a href="#board">Совет 2027 года</a><a href="#church">ONSEGE Community Church</a></details>
 <details><summary>Богослужение</summary><a href="#sunday">Время и место</a><a href="#coming" data-coming hidden>Скоро у нас</a><a href="#way">Как добраться · Парковка</a><a href="#sermon">Видео богослужений</a><a href="give/">Онлайн-пожертвования</a></details>
@@ -342,7 +340,7 @@ document.getElementById('shade').onclick=()=>set(false);
 menu.onclick=e=>{if(e.target.closest('a'))set(false)};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('open')){set(false);mb.focus()}});
 document.querySelectorAll('.f2 details').forEach(d=>{d.open=true;d.firstElementChild.tabIndex=-1});
-const unfold=h=>{const t=h.length>1&&document.getElementById(h.slice(1)),d=t&&(t.matches('details')?t:['join','way'].includes(t.id)&&t.querySelector('details'));if(d)d.open=true;const m=t&&t.closest('.mo');if(m)m.open=true;return t};
+const unfold=h=>{const t=h.length>1&&document.getElementById(h.slice(1)),d=t&&(t.matches('details')?t:['join','way'].includes(t.id)&&t.querySelector('details'));if(d){if(d.closest('.acc'))document.querySelectorAll('.acc>details').forEach(x=>x.open=x===d);d.open=true}return t};
 addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)unfold(a.hash)},true);
 addEventListener('hashchange',()=>unfold(location.hash));
 if(location.hash){const t=unfold(location.hash);if(t)addEventListener('load',()=>t.scrollIntoView())}
