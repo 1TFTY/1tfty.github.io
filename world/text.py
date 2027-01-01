@@ -11,6 +11,13 @@ GIVE={
 'ru':('Пожертвования | 1TFTY','Как сделать пожертвование в 1TFTY, церковь ONSEGE Community Church: виды пожертвований и способы перевода.'),
 'ne':('भेटी | 1TFTY','ONSEGE Community Church को 1TFTY मा भेटी दिने तरिका: भेटीका प्रकार र पठाउने तरिका।'),
 }
+# 앨범 페이지의 제목과 소개
+ALBUM={
+'ko':('우리의 항해 | 1청년함대(1TFTY)','온세계교회 1청년함대가 함께한 행사와 순간을 모은 앨범입니다.'),
+'en':('Our Voyage | 1TFTY','Moments and events we have shared as 1TFTY at ONSEGE Community Church.'),
+'ru':('Наш путь | 1TFTY','Альбом событий 1TFTY, молодёжной общины церкви ONSEGE Community Church.'),
+'ne':('हाम्रो यात्रा | 1TFTY','ONSEGE Community Church को 1TFTY का कार्यक्रम र सम्झनाहरूको एल्बम।'),
+}
 # 외국인에게만 필요한 안내: 한국어 예배와 번역 요약본 / 택시용 한국어 주소
 NOTE={
 'en':'The service is in Korean.<br><b>Message us on Instagram before you come, and we will prepare a translated summary of the sermon for you.</b>',
@@ -119,10 +126,6 @@ T=[
 ('군부대에서 장병들과 함께 드린 위문예배','A service with soldiers at a military base','Богослужение с солдатами в воинской части','सैनिक शिविरमा सिपाहीहरूसँगको आराधना'),
 ('선교','Mission','Миссия','सुसमाचार प्रचार'),
 ('국내와 해외, 군부대까지. 복음이 필요한 곳을 향해 나아갑니다.','In Korea, abroad and at military bases. We go where the gospel is needed.','В Корее, за рубежом и в воинских частях. Идём туда, где нужно Евангелие.','कोरियाभित्र, विदेश र सैनिक शिविरसम्म। सुसमाचार चाहिएको ठाउँमा हामी जान्छौँ।'),
-('연말 어워드를 준비한 은혜홀','Grace Hall set up for the year-end awards','Зал «Ынхе», подготовленный к итоговому вечеру наград','वर्षान्त पुरस्कार समारोहका लागि तयार पारिएको Grace Hall'),
-('꽃다발을 앞에 놓고 함께 포즈를 취한 청년들','Young adults posing together with bouquets in front of them','Молодые люди позируют вместе, перед ними букеты','अगाडि फूलका गुच्छा राखेर सँगै पोज दिइरहेका युवाहरू'),
-('2026 연말 어워드','2026 Year-End Awards','Награды года 2026','२०२६ वर्षान्त पुरस्कार'),
-('한 해를 함께 걸어온 서로를 축하했습니다.','We celebrated one another and the year we walked together.','Мы поздравили друг друга с годом, который прошли вместе.','सँगै हिँडेको एक वर्षका लागि हामीले एकअर्कालाई बधाई दियौँ।'),
 # 처음
 ('처음 오셨나요?<br>그냥 오시면 됩니다','First time here?<br>Just come as you are','Вы у нас впервые?<br>Просто приходите','पहिलो पटक आउँदै हुनुहुन्छ?<br>जस्तो हुनुहुन्छ, त्यस्तै आउनुहोस्'),
 ('2시 30분까지 은혜홀로 오시면 웰컴 드링크를 드려요. 혼자 오기 어색하거나 궁금한 것이 있으면 카카오톡 채널이나 인스타그램으로 먼저 말을 걸어 주세요.',
@@ -262,4 +265,11 @@ T+=[
 ('번호를 길게 눌러 복사해 주세요.','Press and hold the number to copy it.','Нажмите и удерживайте номер, чтобы скопировать.','कपी गर्न नम्बरलाई थिचिराख्नुहोस्।'),
 ('인천대교, 사진 Dogtra_Nick','Incheon Bridge, photo by Dogtra_Nick','Мост Инчхон, фото: Dogtra_Nick','इन्छन पुल, फोटो: Dogtra_Nick'),
 ('CC BY 2.0, 흑백으로 바꿈','CC BY 2.0, converted to black and white','CC BY 2.0, переведено в ч/б','CC BY 2.0, श्यामश्वेत बनाइएको'),
+# 앨범
+('앨범','Album','Альбом','एल्बम'),
+('우리의 항해','Our Voyage','Наш путь','हाम्रो यात्रा'),
+('지난 항해 보기','See our album','Смотреть альбом','एल्बम हेर्नुहोस्'),
+('하나님이 함께하신 날들을 한 장씩 남겨 둡니다.','We keep a picture of the days God has walked with us.','Мы храним снимки дней, в которые Бог был с нами.','परमेश्वर हामीसँग हुनुभएका दिनहरू हामी एक-एक तस्बिरमा सँगाल्छौँ।'),
+('다음 항해도<br>함께해요','Join us for<br>what comes next','Дальше —<br>вместе с вами','अर्को यात्रामा<br>सँगै जाऔँ'),
+('인스타그램에서 더 보기','More on Instagram','Больше в Instagram','Instagram मा थप हेर्नुहोस्'),
 ]
