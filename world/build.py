@@ -18,6 +18,7 @@ body{font-family:Inter,NotoDeva,Pretendard,"Apple SD Gothic Neo",sans-serif}
 .note{margin-top:30px;padding:16px 20px;border:1px solid var(--line);border-radius:12px}
 .taxi{max-width:620px;margin:28px auto 0;padding:20px;border-radius:12px;background:var(--sub)}.taxi b{display:block;margin-top:6px;font:400 19px/1.55 Pretendard,"Apple SD Gothic Neo",sans-serif;color:var(--ink)}.taxi .btn{margin-top:14px;cursor:pointer}
 dt{width:8.6em;hyphens:auto}#way .lead span{display:block}@media(max-width:480px){dt{width:7.6em;font-size:15px}dl div{gap:14px}}
+@media(min-width:1100px) and (max-width:1399px){.tn{margin-left:18px}.tn a{padding:0 8px;font-size:14px}}
 .btn{text-align:center;line-height:1.35}.fold>.btn{max-width:100%}.acct b{overflow-wrap:anywhere}
 '''
 body=re.sub(r'<p class="wk".*?</p>\n','',body,flags=re.S);body=re.sub(r'<!--.*?-->','',body,flags=re.S);body=re.sub(r'(?m)^//.*\n','',body)

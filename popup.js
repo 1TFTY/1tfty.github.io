@@ -4,16 +4,17 @@ const DB='https://firestore.googleapis.com/v1/projects/tfty-sunday-to-everyday/d
 const val=v=>v.arrayValue?(v.arrayValue.values||[]).map(val):v.mapValue?Object.fromEntries(Object.entries(v.mapValue.fields||{}).map(([k,x])=>[k,val(x)])):v.stringValue??v.booleanValue??'';
 const get=async n=>{const r=await fetch(DB+n);return r.ok?val({mapValue:await r.json()}):{}};
 const drawn=()=>{try{return !!localStorage.getItem('1tfty-word-2027')}catch{return false}};
+// card:true인 소식은 홈페이지의 '다가오는 일정' 칸에도 나옵니다.
 // 영상 팝업은 여기에 직접 적습니다. end 날짜가 지나면 저절로 나오지 않습니다.
 const FIXED=[{video:'img/award.mp4',image:'img/award.jpg',title:'2026 연말 어워드',when:'12월 27일 주일 오후 2시 30분',text:'이번 주일만 평소보다 일찍 시작합니다',end:'2026-12-27'},
   {image:'img/sched.jpg',title:'1청년함대 1월 일정',when:'2027년 1월',text:'3일 비전선포예배·새내기 환영식\n10일 함대대모임\n17일 목장 프로필 발표회\n18~22일 특별새벽기도회\n2월 12~14일 겨울수련회',end:'2027-01-22'},
-  {image:'img/new27.jpg',title:'2027 Closer Sunday',when:'1월 3일 주일',text:'비전선포예배와 새내기 환영식',link:'#way',button:'오시는 길',end:'2027-01-03'},
+  {card:true,image:'img/new27.jpg',title:'2027 Closer Sunday',when:'1월 3일 주일',text:'비전선포예배와 새내기 환영식',link:'#way',button:'오시는 길',end:'2027-01-03'},
   {image:'img/word.jpg?5',title:'2027 나의 말씀 뽑기',when:'1월 3일까지',text:'새해에 붙들 말씀 한 구절을 영수증으로 받아 보세요',link:'https://www.1tfty.com/word/',button:drawn()?'내 말씀 보기':'말씀 뽑기',start:'2026-12-31',end:'2027-01-03'},
   {image:'img/appopen.jpg',title:'말씀 앱이 열렸습니다',when:'월요일부터 금요일까지',text:'주일에 들은 말씀을 앱에서 함께 묵상해요',link:'https://sanghyun2612-ux.github.io/devotional/',button:'앱 열기',end:'2027-01-31'},
-  {image:'img/evening.jpg',title:'신년 특별 저녁기도회',when:'1월 4일(월)~8일(금) 저녁 8시',text:'신관 본당\n8일 금요일은 1·2청년 연합 콰이어가 함께합니다',end:'2027-01-08'},
-  {image:'img/gather.jpg',title:'함대대모임 〈마을 도난 사건〉',when:'1월 10일 주일',text:'목장 발표 및 목장 프로필 모임',start:'2027-01-04',end:'2027-01-10'},
-  {image:'img/profile.jpg',title:'목장 프로필 발표회',when:'1월 17일 주일',start:'2027-01-11',end:'2027-01-17'},
-  {image:'img/dawn.jpg',title:'1청 특별새벽기도회',when:'1월 18일(월)~22일(금) 새벽 6시',text:'주쉼 (본관 지하 1층 청년부실)\n예배 후 라운지에서 아침이 제공됩니다',end:'2027-01-22'}];
+  {card:true,image:'img/evening.jpg',title:'신년 특별 저녁기도회',when:'1월 4일(월)~8일(금) 저녁 8시',text:'신관 본당\n8일 금요일은 1·2청년 연합 콰이어가 함께합니다',end:'2027-01-08'},
+  {card:true,image:'img/gather.jpg',title:'함대대모임 〈마을 도난 사건〉',when:'1월 10일 주일',text:'목장 발표 및 목장 프로필 모임',start:'2027-01-04',end:'2027-01-10'},
+  {card:true,image:'img/profile.jpg',title:'목장 프로필 발표회',when:'1월 17일 주일',start:'2027-01-11',end:'2027-01-17'},
+  {card:true,image:'img/dawn.jpg',title:'1청 특별새벽기도회',when:'1월 18일(월)~22일(금) 새벽 6시',text:'주쉼 (본관 지하 1층 청년부실)\n예배 후 라운지에서 아침이 제공됩니다',end:'2027-01-22'}];
 // 외국어 페이지(en, ru, ne)에서는 같은 소식을 아래 글로 보여 줍니다. 소식을 고치면 여기도 함께 고쳐 주세요. (그림 이름이 열쇠입니다)
 const LANG=document.documentElement.lang,W={
 en:{ui:['1TFTY news','News list','Auto-play','Hide for today','Close popup','Learn more','News '],
@@ -81,10 +82,16 @@ const open=list=>{
   x.onclick=()=>dlg.close();
   dlg.onclose=()=>{clearInterval(t);removeEventListener('resize',draw);dlg.remove()};
 };
-if(!hidden()&&!location.hash)(async()=>{
-  const l=[...FIXED,...((await get('popups').catch(()=>({}))).items||[])].filter(p=>(!p.start||p.start<=today)&&(!p.end||today<=p.end));
-  await Promise.all(l.map(async p=>{if(p.img){const d=(await get('popup_'+p.id).catch(()=>({}))).data;if(/^data:image\//.test(d||''))p.image=d}}));
-  const show=l.filter(p=>p.title||p.image);
-  if(show.length&&!location.hash&&!document.documentElement.classList.contains('open'))open(show);
+// 다가오는 일정: 행사 소식을 날짜순 카드로 보여 줍니다. 관리 화면에서 올린 소식도 함께 나옵니다.
+const cards=list=>{const l=list.filter(p=>p.title&&p.image).sort((a,b)=>(a.end||'9')<(b.end||'9')?-1:1);
+  document.querySelector('.cm')?.replaceChildren(...l.map(p=>{const li=el('li'),i=el('img');i.src=p.image;i.alt='';i.loading='lazy';li.append(i,el('h3','',p.title));if(p.when)li.append(el('p','when',p.when));if(p.text)li.append(el('p','',p.text));return li}));
+  document.querySelectorAll('[data-coming]').forEach(e=>{e.hidden=!l.length})};
+const coming=FIXED.filter(p=>p.card&&today<=p.end);cards(coming);
+(async()=>{
+  const added=((await get('popups').catch(()=>({}))).items||[]).filter(p=>(!p.start||p.start<=today)&&(!p.end||today<=p.end));
+  await Promise.all(added.map(async p=>{if(p.img){const d=(await get('popup_'+p.id).catch(()=>({}))).data;if(/^data:image\//.test(d||''))p.image=d}}));
+  if(added.length)cards([...coming,...added]);
+  const show=[...FIXED.filter(p=>(!p.start||p.start<=today)&&(!p.end||today<=p.end)),...added].filter(p=>p.title||p.image);
+  if(show.length&&!hidden()&&!location.hash&&!document.documentElement.classList.contains('open'))open(show);
 })().catch(()=>{});
 }

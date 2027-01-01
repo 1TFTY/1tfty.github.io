@@ -48,6 +48,9 @@ T=[
 ('온라인 헌금','Online giving','Онлайн-пожертвования','अनलाइन भेटी'),
 ('새가족 카카오톡 채널','KakaoTalk channel for newcomers','Канал KakaoTalk для новичков','नयाँ आउनेहरूका लागि KakaoTalk च्यानल'),
 ('묵상 앱','Devotional app','Приложение для размышлений','मनन एप'),
+('주요 메뉴','Sections','Разделы','खण्डहरू'),
+('다가오는 일정','Coming up','Скоро у нас','आउँदा कार्यक्रम'),
+('헌금','Giving','Пожертвования','भेटी'),
 # 대문
 ('온세계교회 1청년함대','ONSEGYE Community Church · 1TFTY (1청년함대)','ONSEGYE Community Church · 1TFTY (1청년함대)','ONSEGYE Community Church · 1TFTY (1청년함대)'),
 ('주일 오후 2:50 · 본관 2층 은혜홀','Sundays 2:50 PM · Grace Hall, 2nd floor, Main Building','Воскресенье, 14:50 · зал «Ынхе» (은혜홀), главное здание, 2-й этаж','आइतबार दिउँसो २:५० · मुख्य भवन, दोस्रो तला, 은혜홀 (ग्रेस हल)'),
