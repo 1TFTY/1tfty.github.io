@@ -37,9 +37,9 @@ html[data-theme=light],[data-theme=light] :is(body,#about,#sermon,#way,footer){b
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}.mid .btns{justify-content:center}
 
 header{position:fixed;inset:0 0 auto;z-index:20;height:64px;padding:0 var(--gut);background:var(--bar);color:var(--ink);display:flex;align-items:center;justify-content:space-between;transition:background .3s}
-html:not(.open,[data-theme=light]) header.clear{background:#0004}
+html:not(.open) header{background:#1f1f1f80;-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}html:not(.open) header.clear{background:#1f1f1f59}
 header>a{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;text-decoration:none;min-height:44px}
-header img{width:52px;filter:var(--logo)}[data-theme=light] header{box-shadow:0 1px var(--line)}[data-theme=light]:not(.open) header{background:#fffffff2}[data-theme=light]:not(.open) header.clear{--ink:#fff;--logo:none;background:#fff4;box-shadow:none}[data-theme=light]:not(.open) header.clear>*{filter:drop-shadow(0 0 3px #0009)}
+header img{width:52px;filter:var(--logo)}[data-theme=light] header{box-shadow:0 1px var(--line)}[data-theme=light]:not(.open) header{background:#ffffff99}[data-theme=light]:not(.open) header.clear{--ink:#fff;--logo:none;background:#1f1f1f59;box-shadow:none}[data-theme=light]:not(.open) header.clear>*{filter:drop-shadow(0 0 3px #0009)}
 .soc{display:flex;margin-left:auto;margin-right:10px}.soc :is(a,button){width:44px;height:44px;padding:0;display:grid;place-items:center}.soc svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2}.soc svg [fill]{fill:var(--ink)}.soc :is(a,button):hover{opacity:.7}#th .moon,[data-theme=light] #th .sun{display:none}[data-theme=light] #th .moon{display:block}
 
 .quick{display:flex;gap:4px;margin-left:auto}.quick a{display:flex;align-items:center;min-height:44px;padding:0 14px;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap}.quick a:hover{opacity:.7}.quick+.soc{margin-left:14px}
@@ -102,7 +102,7 @@ header img{width:52px;filter:var(--logo)}[data-theme=light] header{box-shadow:0 
 .grid{--n:3;--g:44px;display:flex;flex-wrap:wrap;justify-content:center;gap:56px var(--g);max-width:1000px;margin:52px auto 0}.grid>li{width:calc((100% - (var(--n) - 1)*var(--g))/var(--n))}
 .grid a,.grid li{text-decoration:none}
 .grid img{width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:22px}
-.aw{margin-top:64px}.aw>div{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:22px}.aw img,.vd video{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}.vd{position:relative}.vd video{position:absolute;inset:0;height:100%}.aw .pz{right:12px;bottom:12px}.aw p{color:var(--soft);font-size:15px;margin-top:8px}@media(max-width:700px){.aw{margin-top:44px}.aw>div{grid-template-columns:1fr;gap:12px}}
+.aw{margin-top:52px}.aw>div{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:22px}.aw img,.vd video{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}.vd{position:relative}.vd video{position:absolute;inset:0;height:100%}.aw .pz{right:12px;bottom:12px}.aw p{color:var(--soft);font-size:15px;margin-top:8px}@media(max-width:700px){.aw{margin-top:36px}.aw>div{grid-template-columns:1fr;gap:12px}}
 .grid p{color:var(--soft);font-size:15px;margin-top:8px}
 .grid p a{color:var(--gold);display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px}
 
@@ -251,6 +251,8 @@ dt{width:8.6em;hyphens:auto}#way .lead span{display:block}@media(max-width:480px
 <div class="btns"><a class="btn" href="https://www.youtube.com/@1tfty/streams"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#fff"/><rect x="3.4" y="5.9" width="17.2" height="12.2" rx="3.4" fill="#f00"/><path d="M10.2 9.3v5.4l4.7-2.7z" fill="#fff"/></svg>सबै भिडियो हेर्नुहोस्</a></div></div></section>
 
 <section id="life" class="up"><div class="in mid"><h2>आराधना सकिए पनि<br>यात्रा सँगै जारी रहन्छ</h2>
+<div class="aw"><div><img src="../img/awards-hall.jpg" alt="वर्षान्त पुरस्कार समारोहका लागि तयार पारिएको Grace Hall"><div class="vd"><img src="../img/awards.jpg" alt="अगाडि फूलका गुच्छा राखेर सँगै पोज दिइरहेका युवाहरू"><video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"><source src="../img/awards.mp4" type="video/mp4"></video><button class="pz" aria-label="पछाडिको भिडियो चलाउनुहोस्"></button></div></div>
+<h3>२०२६ वर्षान्त पुरस्कार</h3><p>सँगै हिँडेको एक वर्षका लागि हामीले एकअर्कालाई बधाई दियौँ।</p></div>
 <ul class="grid" tabindex="0" aria-label="हाम्रो जीवन, छेउतिर सार्नुहोस्">
 <li><img src="../img/yebae.jpg" alt="हात उठाएर गाइरहेका युवाहरू"><h3>आराधना</h3><p>हरेक आइतबार हामी सँगै परमेश्वरको सामु आउँछौँ।</p></li>
 <li><img src="../img/mokjang.jpg" alt="सँगै हाँसिरहेका साथीहरू"><h3>साना समूह</h3><p>अगुवा र सदस्यहरू सानो परिवारझैँ भेटेर पाएको अनुग्रह र प्रार्थनाका विषय बाँड्छौँ।</p></li>
@@ -258,9 +260,7 @@ dt{width:8.6em;hyphens:auto}#way .lead span{display:block}@media(max-width:480px
 <li><img src="../img/gido.jpg" alt="गोलो घेरामा प्रार्थना गरिरहेका युवाहरू"><h3>प्रार्थना</h3><p>प्रार्थनाका विषय बाँड्छौँ र एक-अर्काको नाम लिएर प्रार्थना गर्छौँ। कसैलाई एक्लो छोड्दैनौँ।</p></li>
 <li><img src="../img/sayeok.jpg" alt="प्राविधिक सेवा गरिरहेका युवाहरू"><h3>सेवा</h3><p>भजन, प्रसारण, सामग्री, डिजाइन। पाएका वरदानले आराधना र समुदायलाई सँगै निर्माण गर्छौँ।</p><p><a href="#teams">टोलीहरू हेर्नुहोस्</a></p></li>
 <li><img src="../img/seongyo.jpg" alt="सैनिक शिविरमा सिपाहीहरूसँगको आराधना"><h3>सुसमाचार प्रचार</h3><p>कोरियाभित्र, विदेश र सैनिक शिविरसम्म। सुसमाचार चाहिएको ठाउँमा हामी जान्छौँ।</p></li>
-</ul>
-<div class="aw"><div><img src="../img/awards-hall.jpg" alt="वर्षान्त पुरस्कार समारोहका लागि तयार पारिएको Grace Hall"><div class="vd"><img src="../img/awards.jpg" alt="अगाडि फूलका गुच्छा राखेर सँगै पोज दिइरहेका युवाहरू"><video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"><source src="../img/awards.mp4" type="video/mp4"></video><button class="pz" aria-label="पछाडिको भिडियो चलाउनुहोस्"></button></div></div>
-<h3>२०२६ वर्षान्त पुरस्कार</h3><p>सँगै हिँडेको एक वर्षका लागि हामीले एकअर्कालाई बधाई दियौँ।</p></div></div></section>
+</ul></div></section>
 
 <section id="new" class="new mid"><div class="in"><h2>पहिलो पटक आउँदै हुनुहुन्छ?<br>जस्तो हुनुहुन्छ, त्यस्तै आउनुहोस्</h2>
 <p class="lead">दिउँसो २:३० सम्म ग्रेस हलमा आउनुभयो भने स्वागत पेय पाउनुहुनेछ। एक्लै आउन अप्ठ्यारो लागे वा केही सोध्नु परे, पहिले KakaoTalk वा इन्स्टाग्राममा सन्देश पठाउनुहोस्।</p>

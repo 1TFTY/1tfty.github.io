@@ -51,9 +51,9 @@ html[data-theme=light],[data-theme=light] :is(body,#about,#sermon,#way,footer){b
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}.mid .btns{justify-content:center}
 
 header{position:fixed;inset:0 0 auto;z-index:20;height:64px;padding:0 var(--gut);background:var(--bar);color:var(--ink);display:flex;align-items:center;justify-content:space-between;transition:background .3s}
-html:not(.open,[data-theme=light]) header.clear{background:#0004}
+html:not(.open) header{background:#1f1f1f80;-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}html:not(.open) header.clear{background:#1f1f1f59}
 header>a{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;text-decoration:none;min-height:44px}
-header img{width:52px;filter:var(--logo)}[data-theme=light] header{box-shadow:0 1px var(--line)}[data-theme=light]:not(.open) header{background:#fffffff2}[data-theme=light]:not(.open) header.clear{--ink:#fff;--logo:none;background:#fff4;box-shadow:none}[data-theme=light]:not(.open) header.clear>*{filter:drop-shadow(0 0 3px #0009)}
+header img{width:52px;filter:var(--logo)}[data-theme=light] header{box-shadow:0 1px var(--line)}[data-theme=light]:not(.open) header{background:#ffffff99}[data-theme=light]:not(.open) header.clear{--ink:#fff;--logo:none;background:#1f1f1f59;box-shadow:none}[data-theme=light]:not(.open) header.clear>*{filter:drop-shadow(0 0 3px #0009)}
 .soc{display:flex;margin-left:auto;margin-right:10px}.soc :is(a,button){width:44px;height:44px;padding:0;display:grid;place-items:center}.soc svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2}.soc svg [fill]{fill:var(--ink)}.soc :is(a,button):hover{opacity:.7}#th .moon,[data-theme=light] #th .sun{display:none}[data-theme=light] #th .moon{display:block}
 /* 윗줄 바로가기 */
 .quick{display:flex;gap:4px;margin-left:auto}.quick a{display:flex;align-items:center;min-height:44px;padding:0 14px;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap}.quick a:hover{opacity:.7}.quick+.soc{margin-left:14px}
@@ -116,7 +116,7 @@ header img{width:52px;filter:var(--logo)}[data-theme=light] header{box-shadow:0 
 .grid{--n:3;--g:44px;display:flex;flex-wrap:wrap;justify-content:center;gap:56px var(--g);max-width:1000px;margin:52px auto 0}.grid>li{width:calc((100% - (var(--n) - 1)*var(--g))/var(--n))}
 .grid a,.grid li{text-decoration:none}
 .grid img{width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:22px}
-.aw{margin-top:64px}.aw>div{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:22px}.aw img,.vd video{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}.vd{position:relative}.vd video{position:absolute;inset:0;height:100%}.aw .pz{right:12px;bottom:12px}.aw p{color:var(--soft);font-size:15px;margin-top:8px}@media(max-width:700px){.aw{margin-top:44px}.aw>div{grid-template-columns:1fr;gap:12px}}
+.aw{margin-top:52px}.aw>div{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:22px}.aw img,.vd video{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}.vd{position:relative}.vd video{position:absolute;inset:0;height:100%}.aw .pz{right:12px;bottom:12px}.aw p{color:var(--soft);font-size:15px;margin-top:8px}@media(max-width:700px){.aw{margin-top:36px}.aw>div{grid-template-columns:1fr;gap:12px}}
 .grid p{color:var(--soft);font-size:15px;margin-top:8px}
 .grid p a{color:var(--gold);display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px}
 
@@ -252,6 +252,8 @@ footer small{color:var(--mute);font-size:14px}
 <div class="btns"><a class="btn" href="https://www.youtube.com/@1tfty/streams"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#fff"/><rect x="3.4" y="5.9" width="17.2" height="12.2" rx="3.4" fill="#f00"/><path d="M10.2 9.3v5.4l4.7-2.7z" fill="#fff"/></svg>전체 영상 보기</a></div></div></section>
 
 <section id="life" class="up"><div class="in mid"><h2>예배가 끝나도<br>항해는 함께합니다</h2>
+<div class="aw"><div><img src="img/awards-hall.jpg" alt="연말 어워드를 준비한 은혜홀"><div class="vd"><img src="img/awards.jpg" alt="꽃다발을 앞에 놓고 함께 포즈를 취한 청년들"><video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"><source src="img/awards.mp4" type="video/mp4"></video><button class="pz" aria-label="배경 영상 재생"></button></div></div>
+<h3>2026 연말 어워드</h3><p>한 해를 함께 걸어온 서로를 축하했습니다.</p></div>
 <ul class="grid" tabindex="0" aria-label="공동체의 삶, 옆으로 넘겨 보기">
 <li><img src="img/yebae.jpg" alt="찬양팀과 함께 손을 들고 찬양하는 청년들"><h3>예배</h3><p>매 주일 함께 하나님 앞에 나아갑니다.</p></li>
 <li><img src="img/mokjang.jpg" alt="함께 모여 웃으며 손을 든 청년들"><h3>목장</h3><p>목자와 목원이 작은 가족처럼 모여 받은 은혜와 기도제목을 나눕니다.</p></li>
@@ -259,9 +261,7 @@ footer small{color:var(--mute);font-size:14px}
 <li><img src="img/gido.jpg" alt="둥글게 둘러서서 함께 기도하는 청년들"><h3>기도</h3><p>기도제목을 나누고 서로의 이름을 부르며 기도합니다. 혼자 두지 않습니다.</p></li>
 <li><img src="img/sayeok.jpg" alt="예배 실황을 맡아 섬기는 청년들"><h3>사역</h3><p>찬양, 실황, 콘텐츠, 디자인. 받은 은사로 예배와 공동체를 함께 세워 갑니다.</p><p><a href="#teams">사역팀 보기</a></p></li>
 <li><img src="img/seongyo.jpg" alt="군부대에서 장병들과 함께 드린 위문예배"><h3>선교</h3><p>국내와 해외, 군부대까지. 복음이 필요한 곳을 향해 나아갑니다.</p></li>
-</ul>
-<div class="aw"><div><img src="img/awards-hall.jpg" alt="연말 어워드를 준비한 은혜홀"><div class="vd"><img src="img/awards.jpg" alt="꽃다발을 앞에 놓고 함께 포즈를 취한 청년들"><video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"><source src="img/awards.mp4" type="video/mp4"></video><button class="pz" aria-label="배경 영상 재생"></button></div></div>
-<h3>2026 연말 어워드</h3><p>한 해를 함께 걸어온 서로를 축하했습니다.</p></div></div></section>
+</ul></div></section>
 
 <section id="new" class="new mid"><div class="in"><h2>처음 오셨나요?<br>그냥 오시면 됩니다</h2>
 <p class="lead">2시 30분까지 은혜홀로 오시면 웰컴 드링크를 드려요. 혼자 오기 어색하거나 궁금한 것이 있으면 카카오톡 채널이나 인스타그램으로 먼저 말을 걸어 주세요.</p>
