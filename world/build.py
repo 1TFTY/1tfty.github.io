@@ -1,13 +1,12 @@
 # 한국어 홈페이지(index.html)를 그대로 옮겨 en·ru·ne 페이지를 만들고, world/give.html로 네 언어 헌금 페이지(give/)도 만듭니다.
-# '우리의 항해' 앨범(album/)은 world/album.html(틀)과 world/album.py(행사)로 만들고, 맨 위 행사를 index.html 공동체 부분에 넣습니다.
+# '우리의 항해' 앨범(album/)은 world/album.html(틀)과 world/album.py(행사)로 만듭니다.
 # index.html이나 world/give.html을 고친 뒤 실행하세요: python3 world/build.py  (번역이 빠진 글이 있으면 알려 주고 멈춥니다)
 import re,os,sys
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'));sys.path.insert(0,'world');sys.dont_write_bytecode=True
 from text import HEAD,GIVE,ALBUM,NOTE,TAXI,T
 import album;T=T+[r for r in album.rows() if r not in T]
 H=re.compile('[가-힣]')
-old=open('index.html',encoding='utf-8').read()
-src,n=re.subn(r'(<!-- 최근 행사:.*?-->).*?(<!-- /최근 행사 -->)',lambda m:m[1]+'\n'+album.latest()+m[2],old,flags=re.S);assert n==1
+src=open('index.html',encoding='utf-8').read()
 css=re.search(r'<style>.*?</style>',src,re.S)[0][7:-8];body=src[src.index('<body>'):]
 css=re.sub(r'/\*.*?\*/','',css,flags=re.S).replace('url(img/','url(../img/').replace('url(fonts/','url(../fonts/')
 EXTRA='''
@@ -38,7 +37,7 @@ def page(name,fill=''):
     b=outer(src[src.index('<body>'):src.index('<main')])+m+outer(src[src.index('</main>')+7:a])+shared+j+re.search(r'<script src="popup.*',src,re.S)[0]
     b=re.sub(r'(?m)^//.*\n','',re.sub(r'<!--.*?-->','',b,flags=re.S))
     return c,re.sub(r'(src|href)="(img/|word/|popup\.js)',r'\1="/\2',b).replace('href="give/"','href="HOMEgive/"').replace('href="album/"','href="HOMEalbum/"')
-PAGES={'give':(GIVE,'hall',*page('give')),'album':(ALBUM,'awards',*page('album',album.album()))}
+PAGES={'give':(GIVE,'hall',*page('give')),'album':(ALBUM,'bridge',*page('album',album.album()))}
 bad=0;used=set()
 LANGS=r'<summary aria-label="Language.*?</details>|<div class="fl">.*?</div>'
 def translate(b,i,l,keep):
@@ -95,7 +94,6 @@ for name,(META,og,pcss,pbody) in PAGES.items():
 for row in T:
     if row[0] not in used:print('쓰이지 않는 번역:',row[0]);bad=1
 if not bad:
-    if src!=old:open('index.html','w',encoding='utf-8').write(src)
     for f,x in made.items():os.makedirs(os.path.dirname(f),exist_ok=True);open(f,'w',encoding='utf-8').write(x)
     bad=os.system('node world/events.js')and 1
 sys.exit(bad)
