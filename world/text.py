@@ -1,15 +1,15 @@
 # 외국어 페이지 번역표: 한국어(index.html에 적힌 그대로) | 영어 | 러시아어 | 네팔어
 HEAD={
-'en':('1TFTY | Young adults at ONSEGYE Community Church','1TFTY (1청년함대) is the young adult community (ages 20–26) of ONSEGYE Community Church in Incheon, Korea. Sundays 2:50 PM · Grace Hall, 2nd floor, Main Building','Sundays 2:50 PM · Grace Hall, 2nd floor, Main Building','en_US'),
-'ru':('1TFTY | Молодёжь церкви ONSEGYE Community Church','1TFTY (1청년함대) — молодёжная община (20–26 лет) церкви ONSEGYE Community Church в Инчхоне, Корея. Воскресенье, 14:50 · зал «Ынхе» (은혜홀), главное здание, 2-й этаж','Воскресенье, 14:50 · зал «Ынхе» (은혜홀), главное здание, 2-й этаж','ru_RU'),
-'ne':('1TFTY | ONSEGYE Community Church का युवाहरू','1TFTY (1청년함대) कोरियाको इन्छनमा रहेको ONSEGYE Community Church को युवा समुदाय (२०–२६ वर्ष) हो। आइतबार दिउँसो २:५० · मुख्य भवन, दोस्रो तला, 은혜홀 (ग्रेस हल)','आइतबार दिउँसो २:५० · मुख्य भवन, दोस्रो तला, 은혜홀 (ग्रेस हल)','ne_NP'),
+'en':('1TFTY | Young adults at ONSEGE Community Church','1TFTY (1청년함대) is the young adult community (ages 20–26) of ONSEGE Community Church in Incheon, Korea. Sundays 2:50 PM · Grace Hall, 2nd floor, Main Building','Sundays 2:50 PM · Grace Hall, 2nd floor, Main Building','en_US'),
+'ru':('1TFTY | Молодёжь церкви ONSEGE Community Church','1TFTY (1청년함대) — молодёжная община (20–26 лет) церкви ONSEGE Community Church в Инчхоне, Корея. Воскресенье, 14:50 · зал «Ынхе» (은혜홀), главное здание, 2-й этаж','Воскресенье, 14:50 · зал «Ынхе» (은혜홀), главное здание, 2-й этаж','ru_RU'),
+'ne':('1TFTY | ONSEGE Community Church का युवाहरू','1TFTY (1청년함대) कोरियाको इन्छनमा रहेको ONSEGE Community Church को युवा समुदाय (२०–२६ वर्ष) हो। आइतबार दिउँसो २:५० · मुख्य भवन, दोस्रो तला, 은혜홀 (ग्रेस हल)','आइतबार दिउँसो २:५० · मुख्य भवन, दोस्रो तला, 은혜홀 (ग्रेस हल)','ne_NP'),
 }
 # 헌금 페이지의 제목과 소개
 GIVE={
 'ko':('헌금 | 1청년함대(1TFTY)','온세계교회 1청년함대 온라인 헌금 안내입니다. 헌금 종류와 드리는 방법을 볼 수 있습니다.'),
-'en':('Giving | 1TFTY','How to give to 1TFTY at ONSEGYE Community Church: types of offerings and how to send them.'),
-'ru':('Пожертвования | 1TFTY','Как сделать пожертвование в 1TFTY, церковь ONSEGYE Community Church: виды пожертвований и способы перевода.'),
-'ne':('भेटी | 1TFTY','ONSEGYE Community Church को 1TFTY मा भेटी दिने तरिका: भेटीका प्रकार र पठाउने तरिका।'),
+'en':('Giving | 1TFTY','How to give to 1TFTY at ONSEGE Community Church: types of offerings and how to send them.'),
+'ru':('Пожертвования | 1TFTY','Как сделать пожертвование в 1TFTY, церковь ONSEGE Community Church: виды пожертвований и способы перевода.'),
+'ne':('भेटी | 1TFTY','ONSEGE Community Church को 1TFTY मा भेटी दिने तरिका: भेटीका प्रकार र पठाउने तरिका।'),
 }
 # 외국인에게만 필요한 안내: 한국어 예배와 번역 요약본 / 택시용 한국어 주소
 NOTE={
@@ -38,7 +38,7 @@ T=[
 ('다섯 가지 핵심 가치','Our five core values','Пять главных ценностей','हाम्रा पाँच मूल मान्यता'),
 ('섬기는 사람들','People who serve','Кто служит','सेवा गर्नेहरू'),
 ('2027 임원단','2027 leadership team','Совет 2027 года','२०२७ का पदाधिकारी'),
-('온세계교회','ONSEGYE Community Church','ONSEGYE Community Church','ONSEGYE Community Church'),
+('온세계교회','ONSEGE Community Church','ONSEGE Community Church','ONSEGE Community Church'),
 ('예배','Worship','Богослужение','आराधना'),
 ('예배 시간과 장소','Time and place','Время и место','समय र स्थान'),
 ('오시는 길 · 주차','Directions · Parking','Как добраться · Парковка','आउने बाटो · पार्किङ'),
@@ -59,7 +59,7 @@ T=[
 ('다가오는 일정','Coming up','Скоро у нас','आउँदा कार्यक्रम'),
 ('헌금','Giving','Пожертвования','भेटी'),
 # 대문
-('온세계교회 1청년함대','ONSEGYE Community Church · 1TFTY (1청년함대)','ONSEGYE Community Church · 1TFTY (1청년함대)','ONSEGYE Community Church · 1TFTY (1청년함대)'),
+('온세계교회 1청년함대','ONSEGE Community Church · 1TFTY (1청년함대)','ONSEGE Community Church · 1TFTY (1청년함대)','ONSEGE Community Church · 1TFTY (1청년함대)'),
 ('주일 오후 2:50 · 본관 2층 은혜홀','Sundays 2:50 PM · Grace Hall, 2nd floor, Main Building','Воскресенье, 14:50 · зал «Ынхе» (은혜홀), главное здание, 2-й этаж','आइतबार दिउँसो २:५० · मुख्य भवन, दोस्रो तला, 은혜홀 (ग्रेस हल)'),
 ('배경 영상 멈춤','Pause background video','Остановить фоновое видео','पछाडिको भिडियो रोक्नुहोस्'),
 ('배경 영상 재생','Play background video','Включить фоновое видео','पछाडिको भिडियो चलाउनुहोस्'),
@@ -155,7 +155,7 @@ T=[
  'यस पृष्ठको बटन वा लबीको QR कोडबाट फारम भरेर पठाउनुहोस्। त्यसपछि नयाँ सदस्य पाठ्यक्रमका लागि हामी जानकारी दिनेछौँ।'),
 # 길
 ('오시는 길','How to find us','Как нас найти','कसरी आउने'),
-('온세계교회 위치 지도','Map to ONSEGYE Community Church','Карта: ONSEGYE Community Church','ONSEGYE Community Church को नक्सा'),
+('온세계교회 위치 지도','Map to ONSEGE Community Church','Карта: ONSEGE Community Church','ONSEGE Community Church को नक्सा'),
 ('네이버 지도','Naver Map','Naver Map','Naver Map'),
 ('카카오맵','Kakao Map','Kakao Map','Kakao Map'),
 ('버스·주차 안내 보기','Buses and parking','Автобусы и парковка','बस र पार्किङ हेर्नुहोस्'),
@@ -211,7 +211,7 @@ T=[
 ('웰컴팀','Welcome team','Команда встречи','स्वागत टोली'),('지수인','Ji Suin','Чи Суин','जी सुइन'),
 ('새내기·군지체','Freshmen · Members in the military','Первокурсники · Служащие в армии','नवप्रवेशी · सैनिक सेवामा रहेका'),
 ('동아리','Clubs','Клубы','क्लबहरू'),
-('1청년함대는 온세계교회에 속한 청년 공동체입니다. 온세계교회는 대한예수교장로회 합동 측에 소속된 교회입니다.','1TFTY is the young adult community of ONSEGYE Community Church, which belongs to the Presbyterian Church in Korea (Hapdong).','1TFTY — молодёжная община церкви ONSEGYE Community Church, которая входит в Пресвитерианскую церковь Кореи (Хапдон).','1TFTY, ONSEGYE Community Church को युवा समुदाय हो। यो मण्डली कोरियाको प्रेस्बिटेरियन चर्च (हाप्दोङ) सँग आबद्ध छ।'),
+('1청년함대는 온세계교회에 속한 청년 공동체입니다. 온세계교회는 대한예수교장로회 합동 측에 소속된 교회입니다.','1TFTY is the young adult community of ONSEGE Community Church, which belongs to the Presbyterian Church in Korea (Hapdong).','1TFTY — молодёжная община церкви ONSEGE Community Church, которая входит в Пресвитерианскую церковь Кореи (Хапдон).','1TFTY, ONSEGE Community Church को युवा समुदाय हो। यो मण्डली कोरियाको प्रेस्बिटेरियन चर्च (हाप्दोङ) सँग आबद्ध छ।'),
 ('주일 오후 2:50','Sundays 2:50 PM','Воскресенье, 14:50','आइतबार दिउँसो २:५०'),
 ('장소','Place','Место','स्थान'),
 ('본관 2층 은혜홀<br>인천광역시 부평구 부흥로 422-10','Grace Hall, 2nd floor, Main Building<br>422-10 Buheung-ro, Bupyeong-gu, Incheon','Зал «Ынхе» (은혜홀), главное здание, 2-й этаж<br>422-10 Buheung-ro, Bupyeong-gu, Incheon','मुख्य भवन, दोस्रो तला, 은혜홀 (ग्रेस हल)<br>422-10 Buheung-ro, Bupyeong-gu, Incheon'),
