@@ -102,6 +102,7 @@ header img{width:52px;filter:var(--logo)}[data-theme=light] header{box-shadow:0 
 .grid{--n:3;--g:44px;display:flex;flex-wrap:wrap;justify-content:center;gap:56px var(--g);max-width:1000px;margin:52px auto 0}.grid>li{width:calc((100% - (var(--n) - 1)*var(--g))/var(--n))}
 .grid a,.grid li{text-decoration:none}
 .grid img{width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:22px}
+.aw{margin-top:64px}.aw>div{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:22px}.aw img,.vd video{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}.vd{position:relative}.vd video{position:absolute;inset:0;height:100%}.aw .pz{right:12px;bottom:12px}.aw p{color:var(--soft);font-size:15px;margin-top:8px}@media(max-width:700px){.aw{margin-top:44px}.aw>div{grid-template-columns:1fr;gap:12px}}
 .grid p{color:var(--soft);font-size:15px;margin-top:8px}
 .grid p a{color:var(--gold);display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px}
 
@@ -257,7 +258,9 @@ dt{width:8.6em;hyphens:auto}#way .lead span{display:block}@media(max-width:480px
 <li><img src="../img/gido.jpg" alt="Young people praying together in a circle"><h3>Prayer</h3><p>We share our needs and pray for each other by name. No one is left alone.</p></li>
 <li><img src="../img/sayeok.jpg" alt="Young people serving behind the scenes"><h3>Serving</h3><p>Music, live production, content, design. We build up worship and community with the gifts we have received.</p><p><a href="#teams">See the teams</a></p></li>
 <li><img src="../img/seongyo.jpg" alt="A service with soldiers at a military base"><h3>Mission</h3><p>In Korea, abroad and at military bases. We go where the gospel is needed.</p></li>
-</ul></div></section>
+</ul>
+<div class="aw"><div><img src="../img/awards-hall.jpg" alt="Grace Hall set up for the year-end awards"><div class="vd"><img src="../img/awards.jpg" alt="Young adults posing together with bouquets in front of them"><video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"><source src="../img/awards.mp4" type="video/mp4"></video><button class="pz" aria-label="Play background video"></button></div></div>
+<h3>2026 Year-End Awards</h3><p>We celebrated one another and the year we walked together.</p></div></div></section>
 
 <section id="new" class="new mid"><div class="in"><h2>First time here?<br>Just come as you are</h2>
 <p class="lead">Come to Grace Hall by 2:30 PM and we will have a welcome drink for you. If you feel shy about coming alone or have any questions, message us first on KakaoTalk or Instagram.</p>
@@ -349,7 +352,7 @@ document.addEventListener('click',e=>{const g=document.querySelector('.gl');if(g
 new IntersectionObserver(([x])=>document.querySelector('header').classList.toggle('clear',x.isIntersecting),{rootMargin:'-65px 0px 0px'}).observe(document.querySelector('.hero'));
 if(location.hash==='#give')location.replace('give/');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-document.querySelectorAll('section>video').forEach(v=>{
+document.querySelectorAll('section>video,.vd>video').forEach(v=>{
   const b=v.parentElement.querySelector('.pz'),lab=()=>{b.classList.toggle('on',!v.paused);b.setAttribute('aria-label',v.paused?'Play background video':'Pause background video')};
   let off=calm;v.muted=true;if(calm)v.autoplay=false;
   v.onplay=v.onpause=lab;lab();

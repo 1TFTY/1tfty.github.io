@@ -102,6 +102,7 @@ header img{width:52px;filter:var(--logo)}[data-theme=light] header{box-shadow:0 
 .grid{--n:3;--g:44px;display:flex;flex-wrap:wrap;justify-content:center;gap:56px var(--g);max-width:1000px;margin:52px auto 0}.grid>li{width:calc((100% - (var(--n) - 1)*var(--g))/var(--n))}
 .grid a,.grid li{text-decoration:none}
 .grid img{width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:22px}
+.aw{margin-top:64px}.aw>div{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:22px}.aw img,.vd video{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}.vd{position:relative}.vd video{position:absolute;inset:0;height:100%}.aw .pz{right:12px;bottom:12px}.aw p{color:var(--soft);font-size:15px;margin-top:8px}@media(max-width:700px){.aw{margin-top:44px}.aw>div{grid-template-columns:1fr;gap:12px}}
 .grid p{color:var(--soft);font-size:15px;margin-top:8px}
 .grid p a{color:var(--gold);display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px}
 
@@ -257,7 +258,9 @@ dt{width:8.6em;hyphens:auto}#way .lead span{display:block}@media(max-width:480px
 <li><img src="../img/gido.jpg" alt="गोलो घेरामा प्रार्थना गरिरहेका युवाहरू"><h3>प्रार्थना</h3><p>प्रार्थनाका विषय बाँड्छौँ र एक-अर्काको नाम लिएर प्रार्थना गर्छौँ। कसैलाई एक्लो छोड्दैनौँ।</p></li>
 <li><img src="../img/sayeok.jpg" alt="प्राविधिक सेवा गरिरहेका युवाहरू"><h3>सेवा</h3><p>भजन, प्रसारण, सामग्री, डिजाइन। पाएका वरदानले आराधना र समुदायलाई सँगै निर्माण गर्छौँ।</p><p><a href="#teams">टोलीहरू हेर्नुहोस्</a></p></li>
 <li><img src="../img/seongyo.jpg" alt="सैनिक शिविरमा सिपाहीहरूसँगको आराधना"><h3>सुसमाचार प्रचार</h3><p>कोरियाभित्र, विदेश र सैनिक शिविरसम्म। सुसमाचार चाहिएको ठाउँमा हामी जान्छौँ।</p></li>
-</ul></div></section>
+</ul>
+<div class="aw"><div><img src="../img/awards-hall.jpg" alt="वर्षान्त पुरस्कार समारोहका लागि तयार पारिएको Grace Hall"><div class="vd"><img src="../img/awards.jpg" alt="अगाडि फूलका गुच्छा राखेर सँगै पोज दिइरहेका युवाहरू"><video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"><source src="../img/awards.mp4" type="video/mp4"></video><button class="pz" aria-label="पछाडिको भिडियो चलाउनुहोस्"></button></div></div>
+<h3>२०२६ वर्षान्त पुरस्कार</h3><p>सँगै हिँडेको एक वर्षका लागि हामीले एकअर्कालाई बधाई दियौँ।</p></div></div></section>
 
 <section id="new" class="new mid"><div class="in"><h2>पहिलो पटक आउँदै हुनुहुन्छ?<br>जस्तो हुनुहुन्छ, त्यस्तै आउनुहोस्</h2>
 <p class="lead">दिउँसो २:३० सम्म ग्रेस हलमा आउनुभयो भने स्वागत पेय पाउनुहुनेछ। एक्लै आउन अप्ठ्यारो लागे वा केही सोध्नु परे, पहिले KakaoTalk वा इन्स्टाग्राममा सन्देश पठाउनुहोस्।</p>
@@ -349,7 +352,7 @@ document.addEventListener('click',e=>{const g=document.querySelector('.gl');if(g
 new IntersectionObserver(([x])=>document.querySelector('header').classList.toggle('clear',x.isIntersecting),{rootMargin:'-65px 0px 0px'}).observe(document.querySelector('.hero'));
 if(location.hash==='#give')location.replace('give/');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-document.querySelectorAll('section>video').forEach(v=>{
+document.querySelectorAll('section>video,.vd>video').forEach(v=>{
   const b=v.parentElement.querySelector('.pz'),lab=()=>{b.classList.toggle('on',!v.paused);b.setAttribute('aria-label',v.paused?'पछाडिको भिडियो चलाउनुहोस्':'पछाडिको भिडियो रोक्नुहोस्')};
   let off=calm;v.muted=true;if(calm)v.autoplay=false;
   v.onplay=v.onpause=lab;lab();
