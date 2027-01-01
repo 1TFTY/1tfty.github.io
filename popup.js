@@ -4,48 +4,55 @@ const DB='https://firestore.googleapis.com/v1/projects/tfty-sunday-to-everyday/d
 const val=v=>v.arrayValue?(v.arrayValue.values||[]).map(val):v.mapValue?Object.fromEntries(Object.entries(v.mapValue.fields||{}).map(([k,x])=>[k,val(x)])):v.stringValue??v.booleanValue??'';
 const get=async n=>{const r=await fetch(DB+n);return r.ok?val({mapValue:await r.json()}):{}};
 const drawn=()=>{try{return !!localStorage.getItem('1tfty-word-2027')}catch{return false}};
-// card:true인 소식은 홈페이지의 '다가오는 일정' 칸에도 나옵니다.
+// card:[제목,날짜,한 줄 안내]가 있는 소식은 홈페이지의 '다가오는 일정' 칸에도 나옵니다. (외국어는 아래 W의 card)
 // 영상 팝업은 여기에 직접 적습니다. end 날짜가 지나면 저절로 나오지 않습니다.
 const FIXED=[{video:'img/award.mp4',image:'img/award.jpg',title:'2026 연말 어워드',when:'12월 27일 주일 오후 2시 30분',text:'이번 주일만 평소보다 일찍 시작합니다',end:'2026-12-27'},
-  {image:'img/sched.jpg',title:'1청년함대 1월 일정',when:'2027년 1월',text:'3일 비전선포예배·새내기 환영식\n10일 함대대모임\n17일 목장 프로필 발표회\n18~22일 특별새벽기도회\n2월 12~14일 겨울수련회',end:'2027-01-22'},
-  {card:true,image:'img/new27.jpg',title:'2027 Closer Sunday',when:'1월 3일 주일',text:'비전선포예배와 새내기 환영식',link:'#way',button:'오시는 길',end:'2027-01-03'},
+  {image:'img/sched.jpg',title:'1청년함대 1월 일정',when:'2027년 1월',text:'3일 비전선포예배·새내기 환영식\n10일 함대대모임\n17일 목장 프로필 발표회\n18~22일 특별새벽기도회\n2월 12~13일 겨울수련회',end:'2027-01-22'},
+  {card:['2027 Closer Sunday','1월 3일 주일','비전선포예배와 새내기 환영식'],image:'img/new27.jpg?2',title:'2027 Closer Sunday',when:'1월 3일 주일',text:'비전선포예배와 새내기 환영식',link:'#way',button:'오시는 길',end:'2027-01-03'},
   {image:'img/word.jpg?5',title:'2027 나의 말씀 뽑기',when:'1월 3일까지',text:'새해에 붙들 말씀 한 구절을 영수증으로 받아 보세요',link:'https://www.1tfty.com/word/',button:drawn()?'내 말씀 보기':'말씀 뽑기',start:'2026-12-31',end:'2027-01-03'},
   {image:'img/appopen.jpg',title:'말씀 앱이 열렸습니다',when:'월요일부터 금요일까지',text:'주일에 들은 말씀을 앱에서 함께 묵상해요',link:'https://sanghyun2612-ux.github.io/devotional/',button:'앱 열기',end:'2027-01-31'},
-  {card:true,image:'img/evening.jpg',title:'신년 특별 저녁기도회',when:'1월 4일(월)~8일(금) 저녁 8시',text:'신관 본당\n8일 금요일은 1·2청년 연합 콰이어가 함께합니다',end:'2027-01-08'},
-  {card:true,image:'img/gather.jpg',title:'함대대모임 〈마을 도난 사건〉',when:'1월 10일 주일',text:'목장 발표 및 목장 프로필 모임',start:'2027-01-04',end:'2027-01-10'},
-  {card:true,image:'img/profile.jpg',title:'목장 프로필 발표회',when:'1월 17일 주일',start:'2027-01-11',end:'2027-01-17'},
-  {card:true,image:'img/dawn.jpg',title:'1청 특별새벽기도회',when:'1월 18일(월)~22일(금) 새벽 6시',text:'주쉼 (본관 지하 1층 청년부실)\n예배 후 라운지에서 아침이 제공됩니다',end:'2027-01-22'}];
+  {card:['신년 특별 저녁기도회','1월 4일 월 – 8일 금','저녁 8시 · 신관 본당'],image:'img/evening.jpg?2',title:'신년 특별 저녁기도회',when:'1월 4일(월)~8일(금) 저녁 8시',text:'신관 본당\n8일 금요일은 1·2청년 연합 콰이어가 함께합니다',end:'2027-01-08'},
+  {card:['함대대모임','1월 10일 주일','목장 발표 및 목장 프로필 모임'],image:'img/gather.jpg',title:'함대대모임 〈마을 도난 사건〉',when:'1월 10일 주일',text:'목장 발표 및 목장 프로필 모임',start:'2027-01-04',end:'2027-01-10'},
+  {card:['목장 프로필 발표회','1월 17일 주일','목장별 프로필 발표'],image:'img/profile.jpg?2',title:'목장 프로필 발표회',when:'1월 17일 주일',start:'2027-01-11',end:'2027-01-17'},
+  {card:['1청 특별새벽기도회','1월 18일 월 – 22일 금','새벽 6시 · 본관 지하 1층 주쉼'],image:'img/dawn.jpg?2',title:'1청 특별새벽기도회',when:'1월 18일(월)~22일(금) 새벽 6시',text:'주쉼 (본관 지하 1층 청년부실)\n예배 후 라운지에서 아침이 제공됩니다',end:'2027-01-22'},
+  {card:['2027 겨울수련회','2월 12일 금 – 13일 토','강화도 이삭의 우물교회'],image:'img/retreat.jpg',title:'2027 겨울수련회 CLOSER',when:'2월 12일 금 – 13일 토 (1박 2일)',text:'강화도 이삭의 우물교회',start:'2027-01-23',end:'2027-02-13'}];
 // 외국어 페이지(en, ru, ne)에서는 같은 소식을 아래 글로 보여 줍니다. 소식을 고치면 여기도 함께 고쳐 주세요. (그림 이름이 열쇠입니다)
 const LANG=document.documentElement.lang,W={
 en:{ui:['1TFTY news','News list','Auto-play','Hide for today','Close popup','Learn more','News '],
   word:['A Bible verse for your 2027','Until January 3','Draw one verse to hold on to this year (in Korean)','Draw a verse'],
-  sched:['January at 1TFTY','January 2027','3 · Vision service and freshmen welcome\n10 · All-community gathering\n17 · Mokjang profile day\n18–22 · Special dawn prayer\nFeb 12–14 · Winter retreat'],
+  sched:['January at 1TFTY','January 2027','3 · Vision service and freshmen welcome\n10 · All-community gathering\n17 · Mokjang profile day\n18–22 · Special dawn prayer\nFeb 12–13 · Winter retreat'],
   new27:['2027 Closer Sunday','Sunday, January 3','Vision service and freshmen welcome','How to find us'],
   gather:['All-Community Gathering: The Village Theft','Sunday, January 10','Small groups (mokjang) are announced and make their group profiles'],
   profile:['Mokjang Profile Day','Sunday, January 17','Small groups (mokjang) present their profiles'],
   appopen:['Our Bible app is open','Monday to Friday','Reflect on Sunday’s message together in the app (in Korean)','Open the app'],
   evening:['New Year Evening Prayer','January 4–8 (Mon–Fri)\n8 PM','Main Sanctuary, New Building\nOn Friday the 8th, the young adult groups sing as one choir'],
-  dawn:['Special Dawn Prayer Week','January 18–22 (Mon–Fri)\n6 AM','Jushim (youth room), Main Building, B1\nBreakfast is provided in the lounge after worship']},
+  dawn:['Special Dawn Prayer Week','January 18–22 (Mon–Fri)\n6 AM','Jushim (youth room), Main Building, B1\nBreakfast is provided in the lounge after worship'],
+  retreat:['2027 Winter Retreat: CLOSER','February 12–13 (Fri–Sat)','Isaac’s Well Church (이삭의 우물교회), Ganghwado Island'],
+  card:{new27:['2027 Closer Sunday','Sunday, January 3','Vision service and freshmen welcome'],evening:['New Year Evening Prayer','Mon–Fri, January 4–8','8 PM · Main Sanctuary, New Building'],gather:['All-Community Gathering','Sunday, January 10','Small groups (mokjang) announced'],profile:['Mokjang Profile Day','Sunday, January 17','Small groups present their profiles'],dawn:['Special Dawn Prayer Week','Mon–Fri, January 18–22','6 AM · Jushim, Main Building, B1'],retreat:['2027 Winter Retreat','Fri–Sat, February 12–13','Isaac’s Well Church, Ganghwado']}},
 ru:{ui:['Новости 1TFTY','Список новостей','Автопоказ','Скрыть на сегодня','Закрыть окно','Подробнее','Новость '],
   word:['Библейский стих на 2027 год','До 3 января','Получите стих, с которым вы проживёте этот год (на корейском)','Получить стих'],
-  sched:['1TFTY в январе','Январь 2027','3 · Богослужение видения и встреча первокурсников\n10 · Общая встреча\n17 · Знакомство с малыми группами\n18–22 · Утренние молитвы\n12–14 фев. · Зимний ретрит'],
+  sched:['1TFTY в январе','Январь 2027','3 · Богослужение видения и встреча первокурсников\n10 · Общая встреча\n17 · Знакомство с малыми группами\n18–22 · Утренние молитвы\n12–13 фев. · Зимний ретрит'],
   new27:['2027 Closer Sunday','Воскресенье, 3 января','Богослужение видения и встреча первокурсников','Как нас найти'],
   gather:['Общая встреча: «Кража в деревне»','Воскресенье, 10 января','Объявим малые группы («мокчан») и составим их профили'],
   profile:['Знакомство с малыми группами','Воскресенье, 17 января','Малые группы («мокчан») представят свои профили'],
   appopen:['Наше библейское приложение открыто','С понедельника по пятницу','Вместе размышляем над воскресной проповедью (на корейском)','Открыть приложение'],
   evening:['Новогодние вечерние молитвы','4–8 января (пн–пт)\n20:00','Главный зал, новое здание\nВ пятницу, 8 января, молодёжные общины поют одним хором'],
-  dawn:['Особые утренние молитвы','18–22 января (пн–пт)\n6:00','Зал «Чусим» (молодёжная комната), главное здание, этаж B1\nПосле богослужения в лаундже будет завтрак']},
+  dawn:['Особые утренние молитвы','18–22 января (пн–пт)\n6:00','Зал «Чусим» (молодёжная комната), главное здание, этаж B1\nПосле богослужения в лаундже будет завтрак'],
+  retreat:['Зимний ретрит 2027: CLOSER','12–13 февраля (пт–сб)','Церковь «Колодец Исаака» (이삭의 우물교회), остров Канхвадо'],
+  card:{new27:['2027 Closer Sunday','Воскресенье, 3 января','Богослужение видения и встреча первокурсников'],evening:['Новогодние вечерние молитвы','Пн–пт, 4–8 января','20:00 · Главный зал, новое здание'],gather:['Общая встреча','Воскресенье, 10 января','Объявим малые группы («мокчан»)'],profile:['Знакомство с группами','Воскресенье, 17 января','Малые группы представят себя'],dawn:['Особые утренние молитвы','Пн–пт, 18–22 января','6:00 · Зал «Чусим», главное здание, B1'],retreat:['Зимний ретрит 2027','Пт–сб, 12–13 февраля','Церковь «Колодец Исаака», Канхвадо']}},
 ne:{ui:['1TFTY का खबर','खबरको सूची','आफैँ सर्ने','आज फेरि नदेखाउने','बन्द गर्नुहोस्','थप हेर्नुहोस्','खबर '],
   word:['२०२७ का लागि बाइबलको एक पद','जनवरी ३ सम्म','यो वर्ष सम्झिरहने एउटा पद लिनुहोस् (कोरियालीमा)','पद लिनुहोस्'],
-  sched:['जनवरीका कार्यक्रम','जनवरी २०२७','३ · दर्शन आराधना र नयाँ विद्यार्थी स्वागत\n१० · सबैको ठूलो भेला\n१७ · मोकजाङ परिचय कार्यक्रम\n१८–२२ · विशेष बिहानी प्रार्थना\nफेब्रुअरी १२–१४ · जाडो रिट्रिट'],
+  sched:['जनवरीका कार्यक्रम','जनवरी २०२७','३ · दर्शन आराधना र नयाँ विद्यार्थी स्वागत\n१० · सबैको ठूलो भेला\n१७ · मोकजाङ परिचय कार्यक्रम\n१८–२२ · विशेष बिहानी प्रार्थना\nफेब्रुअरी १२–१३ · जाडो रिट्रिट'],
   new27:['2027 Closer Sunday','आइतबार, जनवरी ३','दर्शन आराधना र नयाँ विद्यार्थी स्वागत','कसरी आउने'],
   gather:['सबैको ठूलो भेला: गाउँको चोरी काण्ड','आइतबार, जनवरी १०','साना समूह (मोकजाङ) घोषणा र समूहको प्रोफाइल बनाउने भेला'],
   profile:['मोकजाङ परिचय कार्यक्रम','आइतबार, जनवरी १७','साना समूह (मोकजाङ) हरूले आफ्नो प्रोफाइल प्रस्तुत गर्नेछन्'],
   appopen:['हाम्रो बाइबल एप सुरु भयो','सोमबारदेखि शुक्रबारसम्म','आइतबारको सन्देश एपमा सँगै मनन गरौँ (कोरियालीमा)','एप खोल्नुहोस्'],
   evening:['नयाँ वर्षको साँझको प्रार्थना सभा','जनवरी ४–८ (सोम–शुक्र)\nसाँझ ८ बजे','नयाँ भवन, मुख्य हल\nशुक्रबार, जनवरी ८ मा युवा समूहहरू मिलेर एउटै क्वायरमा गाउनेछन्'],
-  dawn:['विशेष बिहानी प्रार्थना सभा','जनवरी १८–२२ (सोम–शुक्र)\nबिहान ६ बजे','जुसिम (युवा कोठा), मुख्य भवन, भूमिगत तला B1\nआराधनापछि लाउन्जमा बिहानको खाना दिइन्छ']}}[LANG];
+  dawn:['विशेष बिहानी प्रार्थना सभा','जनवरी १८–२२ (सोम–शुक्र)\nबिहान ६ बजे','जुसिम (युवा कोठा), मुख्य भवन, भूमिगत तला B1\nआराधनापछि लाउन्जमा बिहानको खाना दिइन्छ'],
+  retreat:['जाडो रिट्रिट २०२७: CLOSER','फेब्रुअरी १२–१३ (शुक्र–शनि)','इसहाकको इनार चर्च (이삭의 우물교회), काङ्ह्वादो टापु'],
+  card:{new27:['2027 Closer Sunday','आइतबार, जनवरी ३','दर्शन आराधना र नयाँ विद्यार्थी स्वागत'],evening:['नयाँ वर्षको साँझको प्रार्थना','सोम–शुक्र, जनवरी ४–८','साँझ ८ बजे · नयाँ भवन, मुख्य हल'],gather:['सबैको ठूलो भेला','आइतबार, जनवरी १०','साना समूह (मोकजाङ) घोषणा'],profile:['मोकजाङ परिचय कार्यक्रम','आइतबार, जनवरी १७','साना समूहको परिचय'],dawn:['विशेष बिहानी प्रार्थना सभा','सोम–शुक्र, जनवरी १८–२२','बिहान ६ बजे · जुसिम, मुख्य भवन, B1'],retreat:['जाडो रिट्रिट २०२७','शुक्र–शनि, फेब्रुअरी १२–१३','इसहाकको इनार चर्च, काङ्ह्वादो']}}}[LANG];
 const UI=W?.ui||['1청년함대 소식','소식 목록','자동 넘김','하루 동안 열지 않기','팝업 닫기','자세히 보기',''];
-if(W)FIXED.forEach(p=>{const k=p.image.match(/img\/(\w+)/)[1],t=W[k];p.image='../'+(['sched','new27','appopen','gather','profile','dawn'].includes(k)?`img/${k}-${LANG}.jpg`:p.image);if(p.video)p.video='../'+p.video;if(t)[p.title,p.when,p.text]=t,p.button=t[3]});
+if(W)FIXED.forEach(p=>{const k=p.image.match(/img\/(\w+)/)[1],t=W[k];p.image='../'+(['sched','new27','appopen','evening','gather','profile','dawn','retreat'].includes(k)?p.image.replace(k,k+'-'+LANG):p.image);if(p.card)p.card=W.card[k];if(p.video)p.video='../'+p.video;if(t)[p.title,p.when,p.text]=t,p.button=t[3]});
 const KEY='1tfty-popup-hide', d=new Date(), today=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 // data-until 날짜까지만 보이는 안내
 document.querySelectorAll('[data-until]').forEach(e=>{e.hidden=today>e.dataset.until});
@@ -84,7 +91,7 @@ const open=list=>{
 };
 // 다가오는 일정: 행사 소식을 날짜순 카드로 보여 줍니다. 관리 화면에서 올린 소식도 함께 나옵니다.
 const cards=list=>{const l=list.filter(p=>p.title&&p.image).sort((a,b)=>(a.end||'9')<(b.end||'9')?-1:1);
-  document.querySelector('.cm')?.replaceChildren(...l.map(p=>{const li=el('li'),i=el('img');i.src=p.image;i.alt='';i.loading='lazy';li.append(i,el('h3','',p.title));if(p.when)li.append(el('p','when',p.when));if(p.text)li.append(el('p','',p.text));return li}));
+  document.querySelector('.cm')?.replaceChildren(...l.map(p=>{const li=el('li'),i=el('img'),[h,w,x]=p.card||[p.title,p.when,p.text];i.src=p.image;i.alt='';i.loading='lazy';li.append(i,el('h3','',h));if(w)li.append(el('p','when',w));if(x)li.append(el('p','',x));return li}));
   document.querySelectorAll('[data-coming]').forEach(e=>{e.hidden=!l.length})};
 const coming=FIXED.filter(p=>p.card&&today<=p.end);cards(coming);
 (async()=>{
