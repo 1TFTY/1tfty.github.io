@@ -29,7 +29,7 @@ bad=0
 for i,l in enumerate(['en','ru','ne'],1):
     b=body;keep=[]
     def hold(x):keep.append(x);return f'\0{len(keep)-1}\0'
-    b=re.sub(r'<summary aria-label="Language.*?</details>',lambda m:hold(m[0].replace(' aria-current="page"','').replace('href="./"','href="../"').replace('href="./','href="../').replace(f'lang="{l}"',f'lang="{l}" aria-current="page"')),b,count=1,flags=re.S)
+    b=re.sub(r'<summary aria-label="Language.*?</details>|<div class="fl">.*?</div>',lambda m:hold(m[0].replace(' aria-current="page"','').replace('href="./"','href="../"').replace('href="./','href="../').replace(f'lang="{l}"',f'lang="{l}" aria-current="page"')),b,flags=re.S)
     for row in sorted(T,key=lambda r:-len(r[0])):
         b,n=re.subn(r'''(?<=[>"'])'''+re.escape(row[0])+r'''(?=[<"'])''',lambda m:hold(row[i]),b)
         if not n and i==1:print('쓰이지 않는 번역:',row[0]);bad=1

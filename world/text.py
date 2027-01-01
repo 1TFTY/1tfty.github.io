@@ -222,7 +222,10 @@ for k,c,en,ru,ne in [('감사헌금','감','Thanksgiving','Благодарно�
 T+=[
 ('여러분이 보내주신 소중한 헌금은 하나님 나라의 확장을 위해 귀하게 쓰입니다.','Your precious offering is used with care to extend God’s kingdom.','Ваши пожертвования бережно используются для расширения Божьего Царства.','तपाईंको बहुमूल्य भेटी परमेश्वरको राज्यको विस्तारका लागि प्रयोग गरिन्छ।'),
 ('1TFTY 로고','1TFTY logo','Логотип 1TFTY','1TFTY लोगो'),
-('하나님께 가까이, 사람에게 가까이','Closer to God, closer to people','Ближе к Богу, ближе к людям','परमेश्वरको नजिक, मानिसहरूको नजिक'),
+('하나님께 가까이,<br>사람에게 가까이','Closer to God,<br>closer to people','Ближе к Богу,<br>ближе к людям','परमेश्वरको नजिक,<br>मानिसहरूको नजिक'),
+('2027 말씀뽑기','2027 Bible verse draw','Стих из Библии на 2027 год','२०२७ को बाइबल पद'),
+('카카오톡 채널','KakaoTalk channel','Канал KakaoTalk','KakaoTalk च्यानल'),
+('주일 오후 2:50 · 본관 2층 은혜홀<br>인천광역시 부평구 부흥로 422-10','Sundays 2:50 PM · Grace Hall, 2nd floor, Main Building<br>422-10 Buheung-ro, Bupyeong-gu, Incheon','Воскресенье, 14:50 · зал «Ынхе» (은혜홀), главное здание, 2-й этаж<br>422-10 Buheung-ro, Bupyeong-gu, Incheon','आइतबार दिउँसो २:५० · मुख्य भवन, दोस्रो तला, 은혜홀 (ग्रेस हल)<br>422-10 Buheung-ro, Bupyeong-gu, Incheon'),
 ('바로가기','Links','Ссылки','लिङ्कहरू'),
 # 누를 때 나오는 말
 ('다크모드로 바꾸기','Switch to dark mode','Включить тёмную тему','अँध्यारो मोड'),
